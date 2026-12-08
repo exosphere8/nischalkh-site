@@ -91,3 +91,65 @@ export function validateInquiry(body: unknown): Result {
     },
   };
 }
+
+// ---------- Feedback ----------
+
+export const FEEDBACK_ABOUT = ["work", "personal", "website"] as const;
+
+export interface Feedback {
+  about: (typeof FEEDBACK_ABOUT)[number];
+  rating: number | null;
+  name: string | null;
+  email: string | null;
+  message: string;
+}
+
+export type FeedbackResult =
+  | { ok: true; feedback: Feedback }
+  | { ok: false; errors: Record<string, string> };
+
+export function validateFeedback(body: unknown): FeedbackResult {
+  const data = (body && typeof body === "object" ? body : {}) as Record<
+    string,
+    unknown
+  >;
+  const errors: Record<string, string> = {};
+
+  const about = text(data.about);
+  const name = text(data.name);
+  const email = text(data.email);
+  const message = text(data.message);
+  const ratingText = text(String(data.rating ?? ""));
+  const rating = ratingText ? Number(ratingText) : null;
+
+  if (!(FEEDBACK_ABOUT as readonly string[]).includes(about))
+    errors.about = "Choose what your feedback is about.";
+
+  if (
+    rating !== null &&
+    !(Number.isInteger(rating) && rating >= 1 && rating <= 5)
+  )
+    errors.rating = "Choose a rating from 1 to 5.";
+
+  if (name.length > LIMITS.name) errors.name = "Name is too long.";
+
+  if (email && (email.length > LIMITS.email || !EMAIL.test(email)))
+    errors.email = "Enter a valid email, or leave it empty.";
+
+  if (!message) errors.message = "Write a few words of feedback.";
+  else if (message.length > LIMITS.message)
+    errors.message = `Keep it under ${LIMITS.message} characters.`;
+
+  if (Object.keys(errors).length) return { ok: false, errors };
+
+  return {
+    ok: true,
+    feedback: {
+      about: about as Feedback["about"],
+      rating,
+      name: name || null,
+      email: email || null,
+      message,
+    },
+  };
+}

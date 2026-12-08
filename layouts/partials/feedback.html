@@ -1,0 +1,100 @@
+{{/* Feedback tab. Saves through the Worker in api/ once apiURL is set;
+     until then it offers an email link instead. */}}
+{{ $p := site.Params }}
+<section id="panel-feedback" class="panel" data-panel="feedback"
+         aria-labelledby="feedback-h">
+  <div class="card feedback-card">
+    <h2 id="feedback-h">Feedback</h2>
+    <p>
+      Tell me how I'm doing. Maybe we worked together, maybe I taught you, or
+      maybe we simply know each other. Either way, I'd love to hear what I do
+      well and what I could do better, in my work or as a person. Be honest;
+      you can stay anonymous. I read every message, and I truly appreciate it.
+    </p>
+
+    {{ if $p.apiURL }}
+    <form class="feedback-form" id="feedback-form" novalidate
+          data-api="{{ strings.TrimSuffix "/" $p.apiURL }}/api/feedback">
+
+      <fieldset class="field choices">
+        <legend>What is it about?</legend>
+        <div class="choice-row">
+          <input type="radio" id="fb-work" name="about" value="work" required>
+          <label for="fb-work">My work</label>
+          <input type="radio" id="fb-personal" name="about" value="personal">
+          <label for="fb-personal">Me, personally</label>
+          <input type="radio" id="fb-website" name="about" value="website">
+          <label for="fb-website">This website</label>
+        </div>
+        <p class="field-error" id="fe-about"></p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Rating <span class="optional">(optional)</span></legend>
+        <div class="stars">
+          {{ range seq 5 -1 1 }}
+          <input type="radio" id="fb-star-{{ . }}" name="rating" value="{{ . }}">
+          <label for="fb-star-{{ . }}" title="{{ . }} out of 5">
+            <span aria-hidden="true">&#9733;</span>
+            <span class="visually-hidden">{{ . }} out of 5</span>
+          </label>
+          {{ end }}
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="fb-message">Your feedback</label>
+        <textarea id="fb-message" name="message" rows="5" required
+          maxlength="3000"
+          placeholder="What should I keep doing? What should I change?"
+        ></textarea>
+        <p class="field-error" id="fe-message"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="fb-name">
+            Name <span class="optional">(optional)</span>
+          </label>
+          <input id="fb-name" name="name" autocomplete="name" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="fb-email">
+            Email <span class="optional">(only if you'd like a reply)</span>
+          </label>
+          <input id="fb-email" name="email" type="email" autocomplete="email"
+                 maxlength="254">
+          <p class="field-error" id="fe-email"></p>
+        </div>
+      </div>
+
+      {{/* Hidden from people; bots fill it in and get ignored. */}}
+      <div class="hp" aria-hidden="true">
+        <label for="fb-website-hp">Website</label>
+        <input id="fb-website-hp" name="website" tabindex="-1"
+               autocomplete="off">
+      </div>
+
+      {{ with $p.turnstileSiteKey }}
+      <div class="cf-turnstile" data-sitekey="{{ . }}" data-theme="dark"></div>
+      {{ end }}
+
+      <p class="form-status" id="feedback-status" role="status"
+         aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold">Send feedback</button>
+    </form>
+
+    <div class="feedback-done" id="feedback-done" hidden tabindex="-1">
+      <h3>Thank you</h3>
+      <p>Your feedback reached me. It means a lot.</p>
+    </div>
+    <script src="{{ "js/feedback.js" | relURL }}" defer></script>
+    {{ else }}
+    <p>
+      <a class="btn btn-gold" href="mailto:{{ $p.email }}?subject=Feedback">
+        Email me your feedback
+      </a>
+    </p>
+    {{ end }}
+  </div>
+</section>

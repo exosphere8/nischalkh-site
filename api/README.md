@@ -6,9 +6,10 @@ Cloudflare D1 database (SQLite). Free on the Workers Free plan.
 - `POST /api/inquiry` saves one request.
 - `GET /api/health` answers `{"ok":true}` when the database works.
 
-The table is in `migrations/0001_create_inquiries.sql`. The budget and deadline
-choices come from `../data/request_form.json`, which the website's form also
-uses, so change them there only.
+The tables are in `migrations/`: `inquiries` for service requests and `feedback`
+for feedback. The budget and deadline choices come from
+`../data/request_form.json`, which the website's form also uses, so change them
+there only.
 
 ## One-time setup (PowerShell, inside the api folder)
 
@@ -42,6 +43,14 @@ npx wrangler d1 execute nischalkh-db --remote --command $sql
 ```
 
 Status can be `new`, `replied`, `won`, `lost` or `spam`.
+
+Read the feedback the same way:
+
+```
+$sql = "SELECT id, created_at, about, rating, name, email, message
+  FROM feedback ORDER BY id DESC"
+npx wrangler d1 execute nischalkh-db --remote --command $sql
+```
 
 ## Spam protection
 

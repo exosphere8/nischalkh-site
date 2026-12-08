@@ -34,8 +34,12 @@ const body = {
   message: "IB maths help, please.",
 };
 
-function post(data: unknown, origin = "https://nischalkh.com.np") {
-  return new Request("https://api.test/api/inquiry", {
+function post(
+  data: unknown,
+  origin = "https://nischalkh.com.np",
+  path = "/api/inquiry",
+) {
+  return new Request("https://api.test" + path, {
     method: "POST",
     headers: { "Content-Type": "application/json", Origin: origin },
     body: JSON.stringify(data),
@@ -88,6 +92,44 @@ describe("POST /api/inquiry", () => {
     const res = await worker.fetch(post({ ...body, turnstileToken: "t" }), e);
     expect(res.status).toBe(201);
     spy.mockRestore();
+  });
+});
+
+describe("POST /api/feedback", () => {
+  it("saves anonymous feedback", async () => {
+    const e = env();
+    const res = await worker.fetch(
+      post(
+        { about: "work", rating: 5, message: "Clear lessons." },
+        undefined,
+        "/api/feedback",
+      ),
+      e,
+    );
+    expect(res.status).toBe(201);
+    expect(e.DB.saved).toHaveLength(1);
+  });
+
+  it("answers 400 when the topic is missing", async () => {
+    const res = await worker.fetch(
+      post({ message: "Hi" }, undefined, "/api/feedback"),
+      env(),
+    );
+    expect(res.status).toBe(400);
+  });
+
+  it("refuses other websites", async () => {
+    const e = env();
+    const res = await worker.fetch(
+      post(
+        { about: "work", message: "x" },
+        "https://evil.example",
+        "/api/feedback",
+      ),
+      e,
+    );
+    expect(res.status).toBe(403);
+    expect(e.DB.saved).toHaveLength(0);
   });
 });
 

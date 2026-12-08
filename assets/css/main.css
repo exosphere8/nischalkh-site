@@ -317,6 +317,8 @@ code {
 }
 button.btn {
   font: inherit;
+  font-family: var(--sans);
+  font-style: normal;
   font-weight: 700;
   cursor: pointer;
 }
@@ -867,6 +869,90 @@ main.wrap {
   margin-bottom: 0.4rem;
 }
 .request-done:focus {
+  outline: none;
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback-card {
+  max-width: 72ch;
+}
+.feedback-form {
+  margin-top: 1.2rem;
+}
+fieldset.field {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.9rem;
+}
+fieldset.field legend {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+/* "What is it about?" as pill buttons */
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice-row input,
+.stars input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.choice-row label {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--teal-deep);
+  cursor: pointer;
+}
+.choice-row label:hover {
+  border-color: var(--saffron);
+}
+.choice-row input:checked + label {
+  background: var(--saffron);
+  border-color: var(--saffron);
+  color: var(--teal-deep);
+}
+.choice-row input:focus-visible + label,
+.stars input:focus-visible + label {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* Star rating: inputs run 5 to 1, shown right to left, so a hovered or
+   chosen star lights up every star before it. */
+.stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 0.15rem;
+}
+.stars label {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--line);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+  color: var(--saffron);
+}
+.feedback-done {
+  margin-top: 1.2rem;
+}
+.feedback-done:focus {
   outline: none;
 }
 

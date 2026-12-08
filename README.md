@@ -55,12 +55,12 @@ hugo server
 
 Open http://localhost:1313. The page reloads every time you save a file.
 
-## Service requests
+## Service requests and feedback
 
-"Ask about this" on the Services tab opens a form. Requests are saved in a
-Cloudflare D1 database by the Worker in `api/`. Setup and how to read the
-requests are in `api/README.md`. Until `apiURL` is set in `hugo.toml`, the button
-opens an email instead.
+"Ask about this" on the Services tab opens a form, and the Feedback tab has its
+own form. Both are saved in a Cloudflare D1 database by the Worker in `api/`.
+Setup and how to read the requests are in `api/README.md`. Until `apiURL` is set
+in `hugo.toml`, the button opens an email instead.
 
 ## How it is published
 

@@ -1,12 +1,14 @@
-// nischalkh-api: saves service requests from nischalkh.com.np into D1.
+// nischalkh-api: saves service requests and feedback from nischalkh.com.np
+// into D1.
 //
-//   GET  /api/health   -> {"ok": true} when the database answers
-//   POST /api/inquiry  -> saves one request, answers 201 or 400
+//   GET  /api/health    -> {"ok": true} when the database answers
+//   POST /api/inquiry   -> saves one service request, answers 201 or 400
+//   POST /api/feedback  -> saves one piece of feedback, answers 201 or 400
 //
 // Spam protection: a hidden "website" field that people never fill in,
 // plus Cloudflare Turnstile when TURNSTILE_SECRET is set.
 
-import { validateInquiry } from "./validate";
+import { validateFeedback, validateInquiry } from "./validate";
 
 export interface Env {
   DB: D1Database;
@@ -58,10 +60,65 @@ async function passesTurnstile(
   return outcome.success === true;
 }
 
-async function saveInquiry(request: Request, env: Env): Promise<Response> {
+// Writes one validated form into the database and returns the new row id.
+type Saver = (
+  body: Record<string, unknown>,
+  env: Env,
+  country: string | null,
+) => Promise<{ errors: Record<string, string> } | { id: number | undefined }>;
+
+const saveInquiry: Saver = async (body, env, country) => {
+  const result = validateInquiry(body);
+  if (!result.ok) return { errors: result.errors };
+  const i = result.inquiry;
+  const row = await env.DB.prepare(
+    `INSERT INTO inquiries
+       (service, name, email, phone, budget, deadline, message, country)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     RETURNING id`,
+  )
+    .bind(
+      i.service,
+      i.name,
+      i.email,
+      i.phone,
+      i.budget,
+      i.deadline,
+      i.message,
+      country,
+    )
+    .first<{ id: number }>();
+  return { id: row?.id };
+};
+
+const saveFeedback: Saver = async (body, env, country) => {
+  const result = validateFeedback(body);
+  if (!result.ok) return { errors: result.errors };
+  const f = result.feedback;
+  const row = await env.DB.prepare(
+    `INSERT INTO feedback (about, rating, name, email, message, country)
+     VALUES (?, ?, ?, ?, ?, ?)
+     RETURNING id`,
+  )
+    .bind(f.about, f.rating, f.name, f.email, f.message, country)
+    .first<{ id: number }>();
+  return { id: row?.id };
+};
+
+const FORMS: Record<string, Saver> = {
+  "/api/inquiry": saveInquiry,
+  "/api/feedback": saveFeedback,
+};
+
+// The checks every form goes through before it is saved.
+async function handleForm(
+  request: Request,
+  env: Env,
+  save: Saver,
+): Promise<Response> {
   const cors = corsHeaders(request, env);
 
-  // Only the website itself may send requests.
+  // Only the website itself may send forms.
   if (!cors["Access-Control-Allow-Origin"]) {
     return json(
       { ok: false, error: "Requests must come from the website." },
@@ -103,32 +160,12 @@ async function saveInquiry(request: Request, env: Env): Promise<Response> {
     );
   }
 
-  const result = validateInquiry(body);
-  if (!result.ok) {
-    return json({ ok: false, errors: result.errors }, 400, cors);
-  }
-
-  const i = result.inquiry;
   const country = (request.cf?.country as string | undefined) ?? null;
-  const row = await env.DB.prepare(
-    `INSERT INTO inquiries
-       (service, name, email, phone, budget, deadline, message, country)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-     RETURNING id`,
-  )
-    .bind(
-      i.service,
-      i.name,
-      i.email,
-      i.phone,
-      i.budget,
-      i.deadline,
-      i.message,
-      country,
-    )
-    .first<{ id: number }>();
-
-  return json({ ok: true, id: row?.id }, 201, cors);
+  const saved = await save(body, env, country);
+  if ("errors" in saved) {
+    return json({ ok: false, errors: saved.errors }, 400, cors);
+  }
+  return json({ ok: true, id: saved.id }, 201, cors);
 }
 
 export default {
@@ -151,16 +188,17 @@ export default {
       }
     }
 
-    if (pathname === "/api/inquiry") {
+    const save = FORMS[pathname];
+    if (save) {
       if (request.method !== "POST") {
         return json({ ok: false, error: "Use POST." }, 405, {
           Allow: "POST, OPTIONS",
         });
       }
       try {
-        return await saveInquiry(request, env);
+        return await handleForm(request, env, save);
       } catch (err) {
-        console.error("inquiry failed", err);
+        console.error(pathname, "failed", err);
         return json(
           {
             ok: false,
