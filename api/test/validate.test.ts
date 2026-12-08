@@ -71,22 +71,22 @@ describe("validateFeedback", () => {
     if (r.ok) {
       expect(r.feedback.name).toBeNull();
       expect(r.feedback.email).toBeNull();
-      expect(r.feedback.rating).toBeNull();
+      expect(r.feedback.stars).toBeNull();
     }
   });
 
-  it("accepts a rating sent as text", () => {
-    const r = validateFeedback({ about: "personal", rating: "5", message: "x" });
+  it("accepts stars sent as text", () => {
+    const r = validateFeedback({ about: "personal", stars: "5", message: "x" });
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.feedback.rating).toBe(5);
+    if (r.ok) expect(r.feedback.stars).toBe(5);
   });
 
-  it("rejects an unknown topic and a bad rating", () => {
-    const r = validateFeedback({ about: "food", rating: 9, message: "x" });
+  it("rejects an unknown topic and bad stars", () => {
+    const r = validateFeedback({ about: "food", stars: 9, message: "x" });
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.errors.about).toBeDefined();
-      expect(r.errors.rating).toBeDefined();
+      expect(r.errors.stars).toBeDefined();
     }
   });
 

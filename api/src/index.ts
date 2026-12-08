@@ -96,11 +96,11 @@ const saveFeedback: Saver = async (body, env, country) => {
   if (!result.ok) return { errors: result.errors };
   const f = result.feedback;
   const row = await env.DB.prepare(
-    `INSERT INTO feedback (about, rating, name, email, message, country)
+    `INSERT INTO feedback (about, stars, name, email, message, country)
      VALUES (?, ?, ?, ?, ?, ?)
      RETURNING id`,
   )
-    .bind(f.about, f.rating, f.name, f.email, f.message, country)
+    .bind(f.about, f.stars, f.name, f.email, f.message, country)
     .first<{ id: number }>();
   return { id: row?.id };
 };
