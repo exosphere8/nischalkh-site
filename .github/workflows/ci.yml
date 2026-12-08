@@ -1,0 +1,79 @@
+# Checks every pull request before it can be merged into main:
+# the site builds, the API passes its type check and tests, and no
+# secrets were committed. The job names below are the "required checks"
+# in the protect-main ruleset, so keep them stable.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read # gitleaks reads the PR's commit list
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site build
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.140.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Hugo
+        run: |
+          base="https://github.com/gohugoio/hugo/releases/download"
+          file="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          wget -q -O "${{ runner.temp }}/hugo.deb" \
+            "${base}/v${HUGO_VERSION}/${file}"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - name: Build
+        run: hugo --gc --minify --panicOnWarning
+
+      - name: Check the main pages exist
+        run: |
+          test -f public/index.html
+          test -f public/posts/index.html
+
+  api:
+    name: API tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
