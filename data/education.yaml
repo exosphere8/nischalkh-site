@@ -1,0 +1,38 @@
+# Education, newest first. "courses" shows as a list of chips.
+- title: Bachelor of Engineering in Computer Engineering (BCT)
+  org: Kathford International College of Engineering and Management
+  place: Tribhuvan University, IOE syllabus
+  when: Sep 2024 to Oct 2028 (expected)
+  note: Class representative.
+  courses:
+    - Computer Programming
+    - Object Oriented Programming
+    - Data Structure and Algorithm
+    - Operating System
+    - Database Management System
+    - Web Application Programming
+    - Computer Networks
+    - Data Communication
+    - Computer Organization and Architecture
+    - Microprocessors
+    - Digital Logic
+    - Theory of Computation
+    - Foundation of Data Science
+    - Computer Graphics and Visualization
+    - Numerical Methods
+    - Probability and Statistics
+    - Engineering Mathematics I, II and III
+
+- title: NEB +2, Computer Science and Extra Mathematics
+  org: Bajrabarahi Higher Secondary School
+  place: Godawari-11, Chapagaun, Lalitpur
+  when: 2018 to 2021
+  note: >-
+    Grade A, and proudly part of the COVID batch of 2021. Second place at
+    an NEB science fair in Sanothimi with a fire sensor; I wrote the
+    software and did the wiring.
+
+- title: School, Class 1 to 10
+  org: Jyotidaya Co-operative Secondary School
+  place: Godawari-11, Chapagaun, Lalitpur
+  when: Until 2018

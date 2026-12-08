@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ partial "topbar.html" . }}
+<main id="content" class="wrap article-wrap">
+  <article class="card article">
+    <header class="article-head">
+      <h1>{{ .Title }}</h1>
+      {{ if .IsPage }}
+      <p class="post-date">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>,
+        {{ .ReadingTime }} min read
+      </p>
+      {{ end }}
+    </header>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+  <p class="back"><a class="text-link" href="{{ "/#posts" | relURL }}">Back to all posts</a></p>
+</main>
+{{ end }}

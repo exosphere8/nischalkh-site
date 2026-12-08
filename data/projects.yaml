@@ -1,0 +1,28 @@
+# Projects. "featured: true" also shows the project on the Posts tab.
+- name: KhanalChess
+  featured: true
+  summary: >-
+    A minimal chess web app and my main DevOps project. FastAPI and python-chess
+    on the backend, TypeScript on the front, PostgreSQL for data, Google sign-in.
+  details:
+    - Every change runs tests and secret scanning in GitHub Actions.
+    - Docker images are published to GHCR and deployed to Render automatically,
+      then checked with a health test.
+    - One-click rollback workflow and uptime alerts.
+    - Moving to AWS with Terraform next.
+  tags: [FastAPI, PostgreSQL, TypeScript, Docker, GitHub Actions]
+  live: https://khanalchess.onrender.com
+  code: https://github.com/exosphere8/KhanalChess
+
+- name: Balancing sculpture
+  summary: >-
+    A fun animation side project made with Manim, the Python library for maths
+    animations.
+  tags: [Python, Manim]
+  code: https://github.com/exosphere8/balancing-sculpture
+
+- name: This website
+  summary: >-
+    My profile and blog, built with Hugo and published to GitHub Pages by a
+    GitHub Actions workflow I set up.
+  tags: [Hugo, GitHub Actions, Cloudflare]

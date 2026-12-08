@@ -1,0 +1,40 @@
+# Services offered on the Services tab. "subject" is the email subject
+# line used by the "Ask about this" button.
+- title: Backend APIs
+  summary: >-
+    Fast, tested APIs for your web or mobile app.
+  includes:
+    - Python with FastAPI or Django
+    - PostgreSQL database design
+    - Sign-in, payments and third-party integrations
+    - Automated tests
+  subject: Backend API project
+
+- title: DevOps and CI/CD setup
+  summary: >-
+    Ship your code safely and automatically.
+  includes:
+    - Docker for your app
+    - GitHub Actions pipelines for tests and deploys
+    - Health checks, rollback and uptime alerts
+    - Cloud hosting setup
+  subject: DevOps and CI/CD setup
+
+- title: Websites for businesses
+  summary: >-
+    A fast, simple website with your own domain.
+  includes:
+    - Clean design that works on phones
+    - Custom domain, including free .com.np setup
+    - Free or low-cost hosting
+    - Easy to update later
+  subject: Website for my business
+
+- title: Tutoring
+  summary: >-
+    Maths, computer science and physics, one step at a time.
+  includes:
+    - A-Level, IB and high school
+    - Online or in person around Lalitpur and Bhaktapur
+    - Exam practice and problem solving
+  subject: Tutoring enquiry

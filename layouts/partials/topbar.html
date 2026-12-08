@@ -1,0 +1,14 @@
+{{/* Small bar used on blog pages, linking back to the profile. */}}
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="topbar-home" href="{{ "/" | relURL }}">
+      {{ partial "avatar.html" (dict "size" "sm") }}
+      <span class="topbar-name">{{ site.Params.name }}</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="{{ "/#posts" | relURL }}">Blog</a>
+      <a href="{{ "/#projects" | relURL }}">Projects</a>
+      <a href="{{ "/#contact" | relURL }}">Contact</a>
+    </nav>
+  </div>
+</header>

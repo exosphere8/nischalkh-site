@@ -1,0 +1,9 @@
+{{/* Profile picture. Put a square photo at static/img/profile.jpg and it
+     replaces the initials automatically. */}}
+<span class="avatar avatar-{{ .size }}">
+  {{ if fileExists "static/img/profile.jpg" }}
+  <img src="{{ "img/profile.jpg" | relURL }}" alt="{{ site.Params.name }}">
+  {{ else }}
+  <span aria-hidden="true">NK</span>
+  {{ end }}
+</span>

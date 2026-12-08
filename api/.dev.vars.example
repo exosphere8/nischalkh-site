@@ -1,0 +1,3 @@
+# Copy this file to .dev.vars for local testing. Never commit .dev.vars.
+# Leave TURNSTILE_SECRET empty to skip the spam check on your laptop.
+TURNSTILE_SECRET=

@@ -1,0 +1,15 @@
+<article class="card post">
+  <header class="post-meta">
+    {{ partial "avatar.html" (dict "size" "sm") }}
+    <div>
+      <p class="post-author">{{ site.Params.name }}</p>
+      <p class="post-date">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>,
+        {{ .ReadingTime }} min read
+      </p>
+    </div>
+  </header>
+  <h3 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Summary | plainify | truncate 220 }}</p>
+  <a class="text-link" href="{{ .RelPermalink }}">Read post</a>
+</article>

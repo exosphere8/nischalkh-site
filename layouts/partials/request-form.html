@@ -1,0 +1,95 @@
+{{/* Service request form. Opens when someone clicks "Ask about this" and
+     saves the request through the Worker in api/. */}}
+{{ $p := site.Params }}
+{{ $choices := site.Data.request_form }}
+<dialog class="request" id="request" aria-labelledby="request-h">
+  <form class="request-form" id="request-form" novalidate
+        data-api="{{ strings.TrimSuffix "/" $p.apiURL }}/api/inquiry"
+        data-email="{{ $p.email }}">
+    <div class="request-head">
+      <h2 id="request-h">Ask about a service</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+    </div>
+
+    <div class="field">
+      <label for="f-service">Service</label>
+      <select id="f-service" name="service" required>
+        {{ range site.Data.services }}<option>{{ .title }}</option>{{ end }}
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" autocomplete="name" required maxlength="100">
+        <p class="field-error" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <p class="field-error" id="e-email"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-phone">Phone or WhatsApp <span class="optional">(optional)</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+977-98XXXXXXXX">
+      <p class="field-error" id="e-phone"></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="f-budget">Budget <span class="optional">(optional)</span></label>
+        <select id="f-budget" name="budget">
+          <option value="">Choose a range</option>
+          {{ range $choices.budgets }}
+          <optgroup label="{{ .group }}">
+            {{ range .options }}<option>{{ . }}</option>{{ end }}
+          </optgroup>
+          {{ end }}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-deadline">When do you need it? <span class="optional">(optional)</span></label>
+        <select id="f-deadline" name="deadline">
+          <option value="">Choose a time</option>
+          {{ range $choices.deadlines }}<option>{{ . }}</option>{{ end }}
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-message">What do you need?</label>
+      <textarea id="f-message" name="message" rows="5" required maxlength="3000"
+                placeholder="A few lines about your project or what you want to learn."></textarea>
+      <p class="field-error" id="e-message"></p>
+    </div>
+
+    {{/* Hidden from people; bots fill it in and get ignored. */}}
+    <div class="hp" aria-hidden="true">
+      <label for="f-website">Website</label>
+      <input id="f-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    {{ with $p.turnstileSiteKey }}
+    <div class="cf-turnstile" data-sitekey="{{ . }}" data-theme="dark"></div>
+    {{ end }}
+
+    <p class="form-status" id="request-status" role="status" aria-live="polite"></p>
+
+    <div class="request-actions">
+      <button type="submit" class="btn btn-gold">Send request</button>
+      <button type="button" class="btn btn-line" data-close>Cancel</button>
+    </div>
+  </form>
+
+  <div class="request-done" id="request-done" hidden tabindex="-1">
+    <h2>Request sent</h2>
+    <p id="request-done-text">Thanks. I'll reply by email soon.</p>
+    <button type="button" class="btn btn-gold" data-close>Close</button>
+  </div>
+</dialog>
+{{ with $p.turnstileSiteKey }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{ end }}
+<script src="{{ "js/request.js" | relURL }}" defer></script>

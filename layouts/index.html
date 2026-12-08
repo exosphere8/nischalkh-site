@@ -1,0 +1,217 @@
+{{ define "main" }}
+{{ $p := site.Params }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+
+<header class="profile">
+  <div class="cover" aria-hidden="true"></div>
+  <div class="wrap profile-head">
+    {{ partial "avatar.html" (dict "size" "lg") }}
+    <div class="who">
+      <h1>{{ $p.name }}</h1>
+      <p class="alias">{{ $p.alias }}</p>
+      <p class="headline">{{ $p.headline }}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-gold" href="#services" data-tab="services">Hire me</a>
+      <a class="btn btn-line" href="#contact" data-tab="contact">Message</a>
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="Profile sections">
+    <a href="#posts" data-tab="posts">Posts</a>
+    <a href="#about" data-tab="about">Who am I?</a>
+    <a href="#experience" data-tab="experience">Experience</a>
+    <a href="#skills" data-tab="skills">Skills</a>
+    <a href="#projects" data-tab="projects">Projects</a>
+    <a href="#services" data-tab="services">Services</a>
+    <a href="#contact" data-tab="contact">Contact</a>
+  </nav>
+</header>
+
+<main id="content" class="wrap">
+
+  <!-- Posts: intro sidebar and blog feed -->
+  <section id="panel-posts" class="panel" data-panel="posts" aria-labelledby="posts-h">
+    <h2 id="posts-h" class="visually-hidden">Posts</h2>
+    <div class="split">
+      <aside class="side">
+        <div class="card">
+          <h3 class="card-title">Intro</h3>
+          <p>{{ $p.headline }}</p>
+          <ul class="facts">
+            <li><span class="fact-k">Works as</span> Backend and DevOps engineer, part-time</li>
+            <li><span class="fact-k">Teaches</span> A-Level, IB and high school</li>
+            <li><span class="fact-k">Studies</span> Computer Engineering at Kathford</li>
+            <li><span class="fact-k">Lives in</span> {{ $p.location }}</li>
+            <li><span class="fact-k">Speaks</span> English, Nepali and French</li>
+          </ul>
+          <a class="btn btn-line btn-block" href="#about" data-tab="about">More about me</a>
+        </div>
+        {{ range where site.Data.projects "featured" true }}
+        <div class="card">
+          <h3 class="card-title">Featured project</h3>
+          <p class="feature-name">{{ .name }}</p>
+          <p>{{ .summary }}</p>
+          <p class="link-row">
+            {{ with .live }}<a class="text-link" href="{{ . }}">Open the app</a>{{ end }}
+            {{ with .code }}<a class="text-link" href="{{ . }}">See the code</a>{{ end }}
+          </p>
+        </div>
+        {{ end }}
+      </aside>
+      <div class="feed">
+        {{ range $posts }}{{ partial "postcard.html" . }}{{ else }}
+        <div class="card"><p>No posts yet. The first one is on its way.</p></div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who am I? -->
+  <section id="panel-about" class="panel" data-panel="about" aria-labelledby="about-h">
+    <div class="card prose-card">
+      <h2 id="about-h">Who am I?</h2>
+      <p>
+        I'm Nischal Khanal, a computer engineering student from Bhaktapur,
+        Nepal. Online I also go by Midnight Croissant. I build backends and
+        the pipelines that ship them, and I'm growing from DevOps into
+        DevSecOps.
+      </p>
+      <p>
+        I've been teaching since 2018: first maths and science at the school
+        I grew up in, and now maths, computer science and physics at Neweins.
+        I love the moment a hard idea finally clicks for someone. Teaching
+        made me a better engineer: if I can't explain it simply, I don't
+        understand it yet.
+      </p>
+      <p>
+        I think like an analyst. I break problems into small steps, test
+        them, and keep what works.
+      </p>
+      <h3>Things I like</h3>
+      <ul class="likes">
+        <li><strong>Finance and technology.</strong> Where money meets code is where I want to build, one day with my own fintech company.</li>
+        <li><strong>Chess.</strong> So much that I built my own chess app.</li>
+        <li><strong>Mathematics and its history.</strong> The people behind the ideas are as interesting as the ideas.</li>
+        <li><strong>Maths animation.</strong> I make animations with Manim, the Python library for maths videos.</li>
+        <li><strong>Books and ideas.</strong> I run Wisdom Worth Applying, where I read books, test their ideas and share what is worth keeping.</li>
+        <li><strong>Languages.</strong> English, Nepali and French.</li>
+      </ul>
+      <p class="link-row">
+        <a class="text-link" href="https://www.instagram.com/wisdomworthapplying/">Wisdom Worth Applying on Instagram</a>
+        <a class="text-link" href="https://substack.com/@wisdomworthapplying">on Substack</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="panel-experience" class="panel" data-panel="experience" aria-labelledby="exp-h">
+    <div class="card">
+      <h2 id="exp-h">Job experience</h2>
+      <ol class="timeline">
+        {{ range site.Data.experience }}
+        <li>
+          <p class="when">{{ .start }} to {{ .end }}</p>
+          <h3>{{ .role }}</h3>
+          <p class="org">{{ .org }}{{ with .place }}, {{ . }}{{ end }}</p>
+          <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Education</h2>
+      <ol class="timeline">
+        {{ range site.Data.education }}
+        <li>
+          <p class="when">{{ .when }}</p>
+          <h3>{{ .title }}</h3>
+          <p class="org">{{ .org }}{{ with .place }}, {{ . }}{{ end }}</p>
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+          {{ with .courses }}
+          <p class="courses-label">Relevant courses</p>
+          <ul class="chips">{{ range . }}<li class="chip">{{ . }}</li>{{ end }}</ul>
+          {{ end }}
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="panel-skills" class="panel" data-panel="skills" aria-labelledby="skills-h">
+    <div class="card">
+      <h2 id="skills-h">Skills</h2>
+      <p class="muted">Dashed ones are skills I'm learning right now.</p>
+      <div class="skill-groups">
+        {{ range site.Data.skills }}
+        <div class="skill-group">
+          <h3>{{ .group }}</h3>
+          <ul class="chips">
+            {{ range .items }}
+            <li class="chip{{ if .learning }} chip-learning{{ end }}">{{ .name }}{{ if .learning }}<span class="visually-hidden"> (learning)</span>{{ end }}</li>
+            {{ end }}
+          </ul>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="panel-projects" class="panel" data-panel="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h" class="panel-title">Projects</h2>
+    <div class="project-list">
+      {{ range site.Data.projects }}
+      <article class="card project{{ if .featured }} project-featured{{ end }}">
+        <h3>{{ .name }}</h3>
+        <p>{{ .summary }}</p>
+        {{ with .details }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ with .tags }}<ul class="chips">{{ range . }}<li class="chip">{{ . }}</li>{{ end }}</ul>{{ end }}
+        <p class="link-row">
+          {{ with .live }}<a class="text-link" href="{{ . }}">Open the app</a>{{ end }}
+          {{ with .code }}<a class="text-link" href="{{ . }}">See the code</a>{{ end }}
+        </p>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="panel-services" class="panel" data-panel="services" aria-labelledby="services-h">
+    <div class="services-intro">
+      <h2 id="services-h" class="panel-title">Contact me for web services</h2>
+      <p>I work with clients in Nepal and abroad, remotely. Tell me what you need and I'll reply with a plan and a price.</p>
+    </div>
+    <div class="service-list">
+      {{ range site.Data.services }}
+      <article class="card service">
+        <h3>{{ .title }}</h3>
+        <p class="service-sum">{{ .summary }}</p>
+        <ul>{{ range .includes }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ $subject := replace (urlquery .subject) "+" "%20" }}
+        <a class="btn btn-gold" href="mailto:{{ $p.email }}?subject={{ $subject | safeURL }}" data-service="{{ .title }}">Ask about this</a>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="panel-contact" class="panel" data-panel="contact" aria-labelledby="contact-h">
+    <div class="card">
+      <h2 id="contact-h">Contact</h2>
+      <p>The fastest way to reach me is email or WhatsApp.</p>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:{{ replace $p.phone "-" "" }}">{{ $p.phone }}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ $p.whatsapp }}">Message me on WhatsApp</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="{{ $p.linkedin }}">Nischal Khanal</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="{{ $p.github }}">exosphere8</a></dd></div>
+        <div><dt>Location</dt><dd>{{ $p.location }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+{{ if $p.apiURL }}{{ partial "request-form.html" . }}{{ end }}
+<script src="{{ "js/tabs.js" | relURL }}" defer></script>
+{{ end }}

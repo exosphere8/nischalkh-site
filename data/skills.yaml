@@ -1,0 +1,36 @@
+# Skill groups. Add "learning: true" to a skill you are still learning.
+- group: Backend
+  items:
+    - name: Python
+    - name: FastAPI
+    - name: Django
+    - name: PostgreSQL
+    - name: REST APIs
+    - name: pytest
+
+- group: DevOps
+  items:
+    - name: Docker
+    - name: GitHub Actions (CI/CD)
+    - name: Git and GitHub
+    - name: Linux
+    - name: Render
+    - name: Monitoring and alerts
+    - name: Secret scanning (gitleaks)
+    - name: AWS
+      learning: true
+    - name: Terraform
+      learning: true
+
+- group: Frontend
+  items:
+    - name: TypeScript
+    - name: HTML and CSS
+    - name: Vite
+    - name: Hugo
+
+- group: Beyond code
+  items:
+    - name: Teaching
+    - name: Manim animation
+    - name: English, Nepali and French

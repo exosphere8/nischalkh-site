@@ -1,0 +1,69 @@
+# Builds the site with Hugo and publishes it to GitHub Pages on every push
+# to main. Can also be run by hand from the Actions tab.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "api/**"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy runs at a time, and a running deploy is never cut off.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.140.2
+    steps:
+      - name: Install Hugo
+        run: |
+          base="https://github.com/gohugoio/hugo/releases/download"
+          file="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          wget -O "${{ runner.temp }}/hugo.deb" \
+            "${base}/v${HUGO_VERSION}/${file}"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+        run: |
+          hugo --gc --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

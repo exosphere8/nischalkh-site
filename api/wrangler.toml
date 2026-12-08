@@ -1,0 +1,22 @@
+# Cloudflare Worker that saves service requests from the website into a
+# D1 (SQLite) database. Setup steps are in api/README.md.
+name = "nischalkh-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Sites allowed to send requests. Add more with commas.
+[vars]
+ALLOWED_ORIGINS = """\
+  https://nischalkh.com.np,\
+  https://exosphere8.github.io,\
+  http://localhost:1313"""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nischalkh-db"
+# Paste the id printed by "npx wrangler d1 create nischalkh-db" here.
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true

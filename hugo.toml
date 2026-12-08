@@ -1,0 +1,36 @@
+# Site settings. Change your details in [params] below.
+baseURL = "https://nischalkh.com.np/"
+languageCode = "en"
+title = "Nischal Khanal"
+enableRobotsTXT = true
+
+[params]
+  name = "Nischal Khanal"
+  alias = "Midnight Croissant"
+  headline = """\
+    Backend and DevOps engineer, growing into DevSecOps. \
+    Teacher of maths, computer science and physics."""
+  description = """\
+    Nischal Khanal: backend and DevOps engineer and teacher in \
+    Bhaktapur, Nepal. Experience, projects, skills, services and blog."""
+  location = "Bhaktapur, Nepal"
+  email = "wirelesscannible.2099@gmail.com"
+  phone = "+977-9863191775"
+  whatsapp = "9779863191775"
+  linkedin = "https://www.linkedin.com/in/nischal-khanal-64aa66447/"
+  github = "https://github.com/exosphere8"
+
+  # Request form. apiURL is the address of the Cloudflare Worker in api/,
+  # for example "https://nischalkh-api.<you>.workers.dev". While it is
+  # empty, "Ask about this" just opens an email instead of the form.
+  apiURL = ""
+  # Cloudflare Turnstile site key (spam check). Optional.
+  turnstileSiteKey = ""
+
+[taxonomies]
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]

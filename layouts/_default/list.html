@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "topbar.html" . }}
+<main id="content" class="wrap article-wrap">
+  <h1 class="list-title">{{ .Title }}</h1>
+  <div class="feed">
+    {{ range .Pages }}{{ partial "postcard.html" . }}{{ end }}
+  </div>
+</main>
+{{ end }}

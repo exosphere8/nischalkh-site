@@ -1,0 +1,31 @@
+# Job experience, newest first. Each item becomes one entry on the
+# Experience tab.
+- role: Backend and DevOps Engineer
+  org: Offshore clients
+  place: Remote
+  start: Dec 2024
+  end: Present
+  points:
+    - Build backend services in Python with Django, FastAPI and
+      PostgreSQL.
+    - Work with a teammate on a LinkedIn-style web and mobile app for an
+      offshore client.
+    - Look after builds, containers and deployments alongside the
+      backend work.
+
+- role: Mathematics, computer science and physics teacher
+  org: Neweins International Study Centre
+  place: Jwalakhel, Lalitpur
+  start: Nov 2024
+  end: Present
+  points:
+    - Teach A-Level, IB and high school students.
+    - Turn hard topics into small steps, one idea at a time.
+
+- role: Mathematics and science teacher
+  org: Jyotidaya Co-operative Secondary School
+  place: Godawari-11, Chapagaun, Lalitpur
+  start: "2018"
+  end: "2020"
+  points:
+    - Taught mathematics and science to Class 9 and 10.
