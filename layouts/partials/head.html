@@ -21,3 +21,13 @@
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <script>document.documentElement.classList.add("js")</script>
+{{ if .IsHome }}
+{{/* First visit, and not a shared link like /#projects: show the
+     "Wanna know me?" question before anything else paints. */}}
+<script>
+  try {
+    if (!localStorage.getItem("nk-gate") && !location.hash)
+      document.documentElement.classList.add("gate-open");
+  } catch (e) {}
+</script>
+{{ end }}
