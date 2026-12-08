@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [params]
   name = "Nischal Khanal"
-  alias = "Midnight Croissant"
+  alias = "Midnight Croissant | Nightpool"
   headline = """\
     Backend and DevOps engineer, growing into DevSecOps. \
     Teacher of maths, computer science and physics."""
