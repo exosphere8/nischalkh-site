@@ -12,8 +12,8 @@ enableRobotsTXT = true
     Teacher of maths, computer science and physics."""
   description = """\
     Nischal Khanal: backend and DevOps engineer and teacher in \
-    Bhaktapur, Nepal. Experience, projects, skills, services and blog."""
-  location = "Bhaktapur, Nepal"
+    Kathmandu, Nepal. Experience, projects, skills, services and blog."""
+  location = "Kathmandu, Nepal"
   email = "wirelesscannible.2099@gmail.com"
   phone = "+977-9863191775"
   whatsapp = "9779863191775"
