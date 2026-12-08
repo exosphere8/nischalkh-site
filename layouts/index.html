@@ -10,16 +10,21 @@
       <h1>{{ $p.name }}</h1>
       <p class="alias">{{ $p.alias }}</p>
       <p class="headline">{{ $p.headline }}</p>
+      {{ with $p.bio }}<p class="bio">{{ . }}</p>{{ end }}
     </div>
     <div class="actions">
       <a class="btn btn-gold" href="#services" data-tab="services">Hire me</a>
       <a class="btn btn-line" href="#contact" data-tab="contact">Message</a>
     </div>
   </div>
-  <nav class="wrap tabs" aria-label="Profile sections">
+</header>
+
+<div class="wrap layout">
+  <nav class="tabs" aria-label="Profile sections">
     <a href="#posts" data-tab="posts">Posts</a>
     <a href="#about" data-tab="about">Who am I?</a>
     <a href="#experience" data-tab="experience">Experience</a>
+    <a href="#education" data-tab="education">Education</a>
     <a href="#skills" data-tab="skills">Skills</a>
     <a href="#projects" data-tab="projects">Projects</a>
     <a href="#services" data-tab="services">Services</a>
@@ -27,9 +32,8 @@
     <a href="#coffee" data-tab="coffee">Buy me a coffee</a>
     <a href="#contact" data-tab="contact">Contact</a>
   </nav>
-</header>
 
-<main id="content" class="wrap">
+<main id="content">
 
   <!-- Posts: intro sidebar and blog feed -->
   <section id="panel-posts" class="panel" data-panel="posts" aria-labelledby="posts-h">
@@ -122,14 +126,23 @@
         {{ end }}
       </ol>
     </div>
+  </section>
+
+  <!-- Education -->
+  <section id="panel-education" class="panel" data-panel="education" aria-labelledby="edu-h">
     <div class="card">
-      <h2>Education</h2>
+      <h2 id="edu-h">Education</h2>
       <ol class="timeline">
         {{ range site.Data.education }}
         <li>
-          <p class="when">{{ .when }}</p>
+          {{ with .when }}<p class="when">{{ . }}</p>{{ end }}
           <h3>{{ .title }}</h3>
           <p class="org">{{ .org }}{{ with .place }}, {{ . }}{{ end }}</p>
+          {{ with .map }}
+          <a class="map-link" href="{{ . }}" target="_blank" rel="noopener">
+            {{ partial "pin.svg" }}View location
+          </a>
+          {{ end }}
           {{ with .note }}<p>{{ . }}</p>{{ end }}
           {{ with .courses }}
           <p class="courses-label">Relevant courses</p>
@@ -227,6 +240,7 @@
   </section>
 
 </main>
+</div>
 {{ if $p.apiURL }}{{ partial "request-form.html" . }}{{ end }}
 <script src="{{ "js/tabs.js" | relURL }}" defer></script>
 {{ end }}

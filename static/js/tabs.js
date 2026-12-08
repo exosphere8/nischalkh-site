@@ -51,7 +51,7 @@
     var id = link.dataset.tab;
     history.pushState(null, "", "#" + id);
     show(id, true);
-    var nav = document.querySelector(".tabs");
+    var nav = document.querySelector(".layout");
     if (nav.getBoundingClientRect().top < 0) {
       var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       nav.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });

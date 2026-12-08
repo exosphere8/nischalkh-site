@@ -118,7 +118,7 @@ a:hover {
 }
 
 .wrap {
-  width: min(1040px, 100% - 2rem);
+  width: min(1160px, 100% - 2rem);
   margin-inline: auto;
 }
 
@@ -282,6 +282,11 @@ code {
   margin: 0;
 }
 
+.who .bio {
+  margin: 0.3rem 0 0;
+  color: var(--saffron);
+}
+
 .actions {
   display: flex;
   gap: 0.6rem;
@@ -332,23 +337,31 @@ button.btn {
 }
 
 /* Tabs */
+/* Side menu: a column on the left on computers, a swipeable row on phones */
+.layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding-block: 1.5rem 3rem;
+}
+.layout main {
+  min-width: 0;
+}
 .tabs {
   display: flex;
-  gap: 0.25rem;
-  border-top: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar {
-  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  position: sticky;
+  top: 1rem;
 }
 .tabs a {
-  flex: none;
-  padding: 0.85rem 0.9rem 0.75rem;
+  padding: 0.55rem 0.85rem;
   color: var(--muted);
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 4px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
 }
 .tabs a:hover {
   color: var(--cream);
@@ -356,14 +369,14 @@ button.btn {
 }
 .tabs a[aria-current="page"] {
   color: var(--cream);
-  border-bottom-color: var(--saffron);
+  background: var(--teal-panel);
+  border-left-color: var(--saffron);
+}
+.profile-head {
+  padding-bottom: 1.5rem;
 }
 
 /* ---------- Panels ---------- */
-
-main.wrap {
-  padding-block: 1.5rem 3rem;
-}
 
 .panel {
   display: grid;
@@ -535,6 +548,40 @@ main.wrap {
 .timeline ul:not(.chips) {
   margin: 0;
   padding-left: 1.1rem;
+}
+
+/* "View location" link under each school, with a small gold map pin */
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cream);
+  text-decoration: none;
+}
+.map-link:hover,
+.map-link:focus-visible {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+.map-link .pin {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.map-link:hover .pin {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-link .pin {
+    transition: none;
+  }
 }
 
 /* Skills */
@@ -1145,6 +1192,37 @@ fieldset.field legend {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 820px) {
+  .layout {
+    display: block;
+    padding-top: 0;
+  }
+  .tabs {
+    flex-direction: row;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    top: 0;
+    z-index: 5;
+    margin: 0 -1rem 1rem;
+    padding: 0 1rem;
+    background: var(--teal-deep);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabs a {
+    flex: none;
+    padding: 0.8rem 0.8rem 0.7rem;
+    border-left: 0;
+    border-bottom: 4px solid transparent;
+    border-radius: 0;
+    background: none;
+  }
+  .tabs a[aria-current="page"] {
+    background: none;
+    border-bottom-color: var(--saffron);
+  }
   .split {
     grid-template-columns: 1fr;
   }
