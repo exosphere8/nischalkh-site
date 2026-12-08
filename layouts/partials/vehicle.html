@@ -1,0 +1,149 @@
+{{/* "My Vehicle" tab. The numbers come from data/vehicle.yaml; litres,
+     km per litre and cost per km are worked out here. Months marked
+     ongoing count towards distance and spending, but not the averages,
+     because fuel bought late in a month is still in the tank. */}}
+{{ $v := site.Data.vehicle }}
+{{ if $v.months }}
+{{ $km := 0 }}
+{{ $fuel := 0.0 }}
+{{ $service := 0 }}
+{{ $doneKm := 0 }}
+{{ $doneFuel := 0.0 }}
+{{ $doneLitres := 0.0 }}
+{{ $best := 0.0 }}
+{{ $rows := slice }}
+{{ range $v.months }}
+  {{ $l := div (float .fuel) (float .price) }}
+  {{ $kmpl := div (float .km) $l }}
+  {{ $km = add $km .km }}
+  {{ $fuel = add $fuel .fuel }}
+  {{ $service = add $service (.service | default 0) }}
+  {{ if not .ongoing }}
+    {{ $doneKm = add $doneKm .km }}
+    {{ $doneFuel = add $doneFuel .fuel }}
+    {{ $doneLitres = add $doneLitres $l }}
+    {{ if gt $kmpl $best }}{{ $best = $kmpl }}{{ end }}
+  {{ end }}
+  {{ $rows = $rows | append (dict "m" . "l" $l "kmpl" $kmpl) }}
+{{ end }}
+{{ $last := index $v.months (sub (len $v.months) 1) }}
+
+<section id="panel-vehicle" class="panel" data-panel="vehicle"
+         aria-labelledby="vehicle-h">
+  <div class="card vehicle-card">
+    <div class="bike-stage">{{ partial "bike.svg" }}</div>
+    <h2 id="vehicle-h">My Vehicle</h2>
+    <p class="bike-name">{{ $v.bike }}</p>
+    <p>{{ $v.story }}</p>
+
+    <dl class="stats">
+      <div class="stat">
+        <dt>Distance ridden</dt>
+        <dd>{{ lang.FormatNumber 0 $km }} km</dd>
+        <dd class="stat-note">since {{ $v.started }}</dd>
+      </div>
+      <div class="stat">
+        <dt>Average mileage</dt>
+        {{ if gt $doneLitres 0.0 }}
+        <dd>{{ lang.FormatNumber 1 (div (float $doneKm) $doneLitres) }} km/l</dd>
+        {{ end }}
+        <dd class="stat-note">over full months</dd>
+      </div>
+      <div class="stat">
+        <dt>Fuel cost</dt>
+        {{ if gt $doneKm 0 }}
+        <dd>रु {{ lang.FormatNumber 2 (div $doneFuel (float $doneKm)) }}</dd>
+        {{ end }}
+        <dd class="stat-note">per km, over full months</dd>
+      </div>
+      <div class="stat">
+        <dt>Spent so far</dt>
+        <dd>रु {{ lang.FormatNumber 0 (add $fuel $service) }}</dd>
+        <dd class="stat-note">fuel and servicing</dd>
+      </div>
+    </dl>
+    <p class="muted odo">
+      Odometer: {{ lang.FormatNumber 0 $last.odometer }} km
+      (it read {{ lang.FormatNumber 0 $v.start_odometer }} km when I started
+      logging).
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Mileage by month</h3>
+    <ul class="bars">
+      {{ range $rows }}
+      <li>
+        <span class="bar-label">{{ .m.month }}</span>
+        {{ if .m.ongoing }}
+        <span class="bar-track"></span>
+        <span class="bar-value">in progress</span>
+        {{ else }}
+        {{ $w := printf "%.1f" (mul (div .kmpl $best) 100) }}
+        <span class="bar-track">
+          <span class="bar-fill" style="width: {{ $w }}%"></span>
+        </span>
+        <span class="bar-value">{{ lang.FormatNumber 1 .kmpl }} km/l</span>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Fuel log</h3>
+    <div class="table-wrap" tabindex="0" role="region"
+         aria-label="Fuel log, by month">
+      <table class="fuel-table">
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Price per litre</th>
+            <th scope="col">Fuel bought</th>
+            <th scope="col">Litres</th>
+            <th scope="col">Distance</th>
+            <th scope="col">Mileage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $rows }}
+          <tr>
+            <th scope="row">
+              {{ .m.month }}{{ if .m.ongoing }}
+              <span class="so-far">so far</span>{{ end }}
+            </th>
+            <td>रु {{ lang.FormatNumber 2 .m.price }}</td>
+            <td>रु {{ lang.FormatNumber 0 .m.fuel }}</td>
+            <td>{{ lang.FormatNumber 2 .l }}</td>
+            <td>{{ lang.FormatNumber 0 .m.km }} km</td>
+            <td>
+              {{ if .m.ongoing }}&ndash;{{ else }}
+              {{ lang.FormatNumber 1 .kmpl }} km/l{{ end }}
+            </td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {{ $services := where $v.months "service" "gt" 0 }}
+  {{ with $services }}
+  <div class="card">
+    <h3>Servicing</h3>
+    <ol class="service-log">
+      {{ range . }}
+      <li>
+        <p class="when">{{ .month }}</p>
+        <p>{{ .service_note }}</p>
+        <p class="service-cost">रु {{ lang.FormatNumber 0 .service }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    <p class="muted">
+      Servicing in total: रु {{ lang.FormatNumber 0 $service }}.
+    </p>
+  </div>
+  {{ end }}
+</section>
+{{ end }}

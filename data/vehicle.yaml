@@ -1,0 +1,64 @@
+# My Vehicle tab. Add one entry per month from your fuel notes.
+# The page works out litres, km per litre and cost per km from these
+# numbers, so you only type what is in the notes.
+#
+#   price:    रु per litre that month
+#   fuel:     रु spent on fuel that month
+#   km:       distance travelled that month
+#   odometer: reading at the end of the month (or today, while ongoing)
+#   service:  रु spent on servicing work done that month (0 if none)
+#   ongoing:  true while the month is still running; it then counts
+#             towards distance and spending, but not the average
+
+bike: Bajaj Pulsar 150
+story: >-
+  I bought a second-hand Bajaj Pulsar 150, an old model, to get around
+  Kathmandu: to college, to Neweins and tuition, and to meetings. I log
+  every fuel stop and every service in my notes, so here is what riding it
+  really costs.
+started: 26 July 2026
+start_odometer: 29500
+
+months:
+  - month: July 2026
+    price: 197
+    fuel: 1630
+    km: 264
+    odometer: 29764
+    service: 0
+  - month: August 2026
+    price: 200.25
+    fuel: 8710
+    km: 1132
+    odometer: 30896
+    service: 0
+  - month: September 2026
+    price: 200.25
+    fuel: 5685
+    km: 869
+    odometer: 31765
+    service: 15800
+    service_note: >-
+      Rear tyre and rear suspension changed, ignition coil added, oil
+      changed and carburettor cleaned
+  - month: October 2026
+    price: 200.45
+    fuel: 5600
+    km: 1020
+    odometer: 32785
+    service: 7100
+    service_note: Servicing
+  - month: November 2026
+    price: 200
+    fuel: 7250
+    km: 1198
+    odometer: 33983
+    service: 3200
+    service_note: CDI unit and small extras
+  - month: December 2026
+    price: 200
+    fuel: 3457
+    km: 264
+    odometer: 34247
+    service: 0
+    ongoing: true

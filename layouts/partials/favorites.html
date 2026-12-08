@@ -1,0 +1,83 @@
+{{/* "Favorites" tab: cartoons, songs and dream cars from
+     data/favorites.yaml. Pictures are in static/img/favorites/. */}}
+{{ $f := site.Data.favorites }}
+{{ if $f }}
+<section id="panel-favorites" class="panel" data-panel="favorites"
+         aria-labelledby="favorites-h">
+  <div class="card">
+    <h2 id="favorites-h">Favorites</h2>
+    <p>A few things I love: the cartoons I grew up with, the songs I keep
+      coming back to and the cars I dream about.</p>
+  </div>
+
+  {{ with $f.cartoons }}
+  <div class="card">
+    <h3>Cartoons</h3>
+    <ul class="fav-grid">
+      {{ range . }}
+      <li class="fav">
+        {{ with .image }}
+        <img class="fav-img" src="{{ printf "img/favorites/%s" . | relURL }}"
+             alt="" width="600" height="600" loading="lazy">
+        {{ end }}
+        <h4>{{ .name }}</h4>
+        <p>{{ .note }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+
+  {{ with $f.songs }}
+  <div class="card">
+    <h3>Songs</h3>
+    <ol class="songs">
+      {{ range . }}
+      <li class="song">
+        <a class="song-play" href="{{ .url }}" target="_blank" rel="noopener"
+           aria-label="Listen to {{ .title }} on YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13l11-6.5z"/>
+          </svg>
+        </a>
+        <div>
+          <p class="song-title">{{ .title }}</p>
+          <p class="song-artist">{{ .artist }}</p>
+          <p {{ with .lang }}lang="{{ . }}" class="nepali"{{ end }}>
+            {{ .note }}
+          </p>
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+  {{ end }}
+
+  {{ with $f.cars }}
+  <div class="card">
+    <h3>Dream cars</h3>
+    <ul class="fav-grid cars">
+      {{ range . }}
+      <li class="fav">
+        {{ with .image }}
+        <img class="fav-img car-img"
+             src="{{ printf "img/favorites/%s" . | relURL }}"
+             alt="" loading="lazy">
+        {{ end }}
+        <h4>{{ .name }}</h4>
+        {{ with .spec }}<p class="car-spec">{{ . }}</p>{{ end }}
+        <p>{{ .note }}</p>
+        {{ with .stats }}
+        <dl class="car-stats">
+          {{ range . }}
+          <div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>
+          {{ end }}
+        </dl>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</section>
+{{ end }}

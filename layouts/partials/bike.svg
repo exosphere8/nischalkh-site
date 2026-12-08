@@ -1,0 +1,106 @@
+<svg class="bike" viewBox="0 0 400 230" role="img"
+     aria-labelledby="bike-t">
+  <title id="bike-t">My golden Bajaj Pulsar 150</title>
+  <ellipse class="bike-shadow" cx="200" cy="214" rx="172" ry="9"/>
+  <g class="bike-body">
+    <!-- headlight beam: shines once the bike has stopped -->
+    <path class="bike-beam" d="M314 86 L400 62 L400 124 Z"/>
+
+    <!-- number plate arm hanging behind the rear wheel -->
+    <path class="b-stalk thick" d="M84 104 Q66 118 58 142"/>
+    <path class="b-deep" d="M50 140 L68 140 L66 154 L50 154 Z"/>
+
+    <!-- twin rear shocks -->
+    <path class="b-shock" d="M122 160 L152 102"/>
+    <path class="b-spring" d="M126 148 l12 -2 M129 141 l12 -2 M132 134 l12 -2
+             M135 127 l12 -2 M138 120 l12 -2 M141 113 l12 -2"/>
+
+    <!-- swingarm and chain cover -->
+    <path class="b-deep" d="M94 164 L186 144 L190 158 L98 178 Z"/>
+    <path class="b-shade" d="M104 160 L180 143 L182 149 L106 166 Z"/>
+
+    <!-- rear wheel: the long exhaust runs across it -->
+    <g class="wheel">
+      <circle class="b-tyre" cx="96" cy="172" r="40"/>
+      <circle class="b-disc" cx="96" cy="172" r="15"/>
+      <circle class="b-rim" cx="96" cy="172" r="28"/>
+      <path class="b-spoke" d="M94 165 L92 144 M98 165 L100 144
+               M103 170 L121 161 M102 175 L119 183 M99 179 L110 195
+               M93 179 L82 195 M90 175 L73 183 M89 170 L71 161"/>
+      <circle class="b-gold" cx="96" cy="172" r="7"/>
+    </g>
+
+    <!-- engine and belly pan -->
+    <path class="b-deep" d="M198 112 L248 108 L260 148 L216 156 Z"/>
+    <path class="b-fins" d="M206 120 L248 117 M208 128 L251 125 M210 136
+             L254 133 M212 144 L256 141"/>
+    <path class="b-deep" d="M176 138 L218 148 L240 172 L224 184 L184 184
+             L170 160 Z"/>
+    <circle class="b-shade" cx="198" cy="166" r="11"/>
+    <circle class="b-gold" cx="198" cy="166" r="5"/>
+    <path class="b-shade" d="M190 180 L256 166 L240 196 L198 196 Z"/>
+    <path class="b-light" d="M198 186 L246 175 L243 181 L200 191 Z"/>
+
+    <!-- long exhaust, from under the engine back past the rear axle -->
+    <path class="b-pipe" d="M254 150 Q262 186 228 190 L196 190"/>
+    <path class="b-gold" d="M204 178 L152 166 L74 138 C64 135 58 146 66 152
+             L150 186 L204 194 Z"/>
+    <path class="b-light" d="M150 170 L76 142 L74 147 L150 175 Z"/>
+    <path class="b-chrome" d="M66 138 L80 143 L74 158 L60 152 Z"/>
+
+    <!-- sharp upswept tail, split grab rail and tail lamp -->
+    <path class="b-gold" d="M206 98 L152 100 L104 92 L62 76 L68 92 L110 108
+             L172 120 L206 122 Z"/>
+    <path class="b-shade" d="M68 92 L110 108 L172 120 L178 112 L114 102
+             L76 90 Z"/>
+    <path class="b-glow" d="M60 75 L72 79 L72 88 L64 86 Z"/>
+    <path class="b-grab" d="M150 90 L96 78"/>
+
+    <!-- stepped one-piece seat -->
+    <path class="b-seat" d="M208 86 L162 92 L148 84 L94 74 L82 76 L88 88
+             L148 96 L208 100 Z"/>
+
+    <!-- muscular tank with sharp side shroud -->
+    <path class="b-gold" d="M192 98 C194 80 214 64 242 60 L268 64 L280 84
+             L272 104 L198 112 Z"/>
+    <path class="b-light" d="M206 82 C216 70 232 64 254 63 C238 68 222 76
+             214 88 Z"/>
+    <path class="b-shade" d="M234 86 L284 80 L288 96 L266 128 L244 140
+             L230 118 Z"/>
+    <path class="b-deep" d="M246 96 L280 92 L262 122 L248 128 Z"/>
+
+    <!-- front fork, bars and mirrors -->
+    <path class="b-fork" d="M300 172 L276 80"/>
+    <path class="b-bar" d="M272 72 L252 64"/>
+    <path class="b-stalk" d="M262 68 L252 40 M272 70 L270 42"/>
+    <ellipse class="b-shade" cx="251" cy="38" rx="10" ry="6"
+             transform="rotate(-12 251 38)"/>
+    <ellipse class="b-gold" cx="270" cy="40" rx="10" ry="6"
+             transform="rotate(-12 270 40)"/>
+
+    <!-- bikini fairing: tall visor and sharp twin-pod headlamp -->
+    <path class="b-visor" d="M282 52 L296 42 L306 52 L294 62 Z"/>
+    <path class="b-gold" d="M268 72 L286 50 L300 50 L320 76 L316 102
+             L298 110 L278 104 Z"/>
+    <path class="b-shade" d="M278 104 L298 110 L316 102 L314 94 L298 100
+             Z"/>
+    <path class="b-lamp" d="M294 76 L316 80 L312 92 L297 90 Z"/>
+    <path class="b-lamp" d="M300 94 L313 95 L310 101 L302 100 Z"/>
+    <path class="b-glow" d="M280 82 L288 80 L288 86 L281 87 Z"/>
+
+    <!-- front mudguard -->
+    <path class="b-gold" d="M260 134 Q300 108 342 136 L336 142
+             Q300 120 266 140 Z"/>
+
+    <!-- front wheel with disc brake -->
+    <g class="wheel">
+      <circle class="b-tyre" cx="300" cy="172" r="40"/>
+      <circle class="b-disc" cx="300" cy="172" r="17"/>
+      <circle class="b-rim" cx="300" cy="172" r="28"/>
+      <path class="b-spoke" d="M298 165 L296 144 M302 165 L304 144
+               M307 170 L325 161 M306 175 L323 183 M303 179 L314 195
+               M297 179 L286 195 M294 175 L277 183 M293 170 L275 161"/>
+      <circle class="b-gold" cx="300" cy="172" r="7"/>
+    </g>
+  </g>
+</svg>
