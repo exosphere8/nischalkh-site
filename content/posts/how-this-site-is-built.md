@@ -8,29 +8,29 @@ summary: >-
   publish them on GitHub Pages.
 ---
 
-This website costs रु 0 a year to run. Here is how it fits together.
+This website costs **रु 0 a year** to run. Here is how it fits together.
 
 ## The domain
 
-Nepali citizens can get a `.com.np` domain for free from Mercantile at
+Nepali citizens can get a `.com.np` domain **for free** from Mercantile at
 register.com.np. You send a scan of your citizenship and a short cover letter,
 and the domain usually gets approved within a few days.
 
 ## DNS with Cloudflare
 
-Cloudflare's free plan runs the DNS. It answers the question "where does
-nischalkh.com.np live?" and also gives the site free HTTPS.
+**Cloudflare's free plan** runs the DNS. It answers the question "where does
+nischalkh.com.np live?" and also gives the site **free HTTPS**.
 
 ## Hugo
 
-Hugo turns simple files into a full website. My job history, skills and projects
-live in small YAML files, and each blog post is a Markdown file like this one.
-Hugo puts them into the page layout.
+**Hugo** turns simple files into a full website. My job history, skills and
+projects live in small YAML files, and each blog post is a Markdown file like
+this one. Hugo puts them into the page layout.
 
 ## GitHub Actions and GitHub Pages
 
-Every time I push to the `main` branch, a GitHub Actions workflow builds the site
-with Hugo and publishes it to GitHub Pages. No server to look after, nothing to
-pay.
+Every time I push to the `main` branch, a **GitHub Actions** workflow builds the
+site with Hugo and publishes it to GitHub Pages. No server to look after, nothing
+to pay.
 
-That is the whole pipeline: write, push, and the site updates itself.
+That is the whole pipeline: **write, push, and the site updates itself**.

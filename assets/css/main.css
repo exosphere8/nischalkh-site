@@ -1,5 +1,47 @@
 /* Nischal Khanal: profile site.
    Brand colours shared with Wisdom Worth Applying and KhanalChess. */
+/* Fonts live in static/fonts (SIL Open Font License, see the LICENSE
+   files there), so the site loads them from its own address. */
+@font-face {
+  font-family: "Dancing Script";
+  src: url("../fonts/dancing-script-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --teal: #0b4f5c; /* page background */
   --teal-deep: #06323c; /* profile band, footer, inputs */
@@ -9,7 +51,8 @@
   --saffron: #f4b03e; /* accent */
   --muted: #b7c9c3;
   --line: #22606c;
-  --serif: "Lora", Georgia, serif;
+  --script: "Dancing Script", "Lora", cursive; /* names and titles */
+  --serif: "Lora", Georgia, serif; /* reading text, in italic */
   --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --radius: 10px;
   --square: 56px;
@@ -29,7 +72,8 @@ body {
   margin: 0;
   background: var(--teal);
   color: var(--cream);
-  font-family: var(--sans);
+  font-family: var(--serif);
+  font-style: italic;
   font-size: 1.0625rem;
   line-height: 1.55;
 }
@@ -37,19 +81,26 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
+  color: var(--saffron);
+  font-family: var(--script);
+  font-style: normal;
   font-weight: 700;
   line-height: 1.2;
   margin: 0 0 0.5em;
 }
 h2 {
-  font-size: 1.625rem;
+  font-size: 2.1rem;
 }
 h3 {
-  font-size: 1.1875rem;
+  font-size: 1.5rem;
 }
 p {
   margin: 0 0 0.85em;
+}
+
+strong,
+b {
+  color: var(--saffron);
 }
 
 a {
@@ -97,6 +148,49 @@ a:hover {
 
 .muted {
   color: var(--muted);
+}
+
+/* Controls and small labels stay upright and plain, so they are quick to
+   read and use. */
+.tabs a,
+.btn,
+.chip,
+.field label,
+.field input,
+.field select,
+.field textarea,
+.optional,
+.field-error,
+.form-status,
+.when,
+.post-date,
+.post-author,
+.fact-k,
+.courses-label,
+.contact-list dt,
+.topbar nav,
+.site-footer,
+.skip,
+.avatar,
+code {
+  font-style: normal;
+}
+.tabs a,
+.btn,
+.chip,
+.field label,
+.field input,
+.field select,
+.field textarea,
+.when,
+.post-date,
+.post-author,
+.fact-k,
+.courses-label,
+.contact-list dt,
+.topbar nav,
+.site-footer {
+  font-family: var(--sans);
 }
 
 /* ---------- Profile header ---------- */
@@ -172,13 +266,14 @@ a:hover {
 }
 
 .who h1 {
-  font-size: 2.5rem;
+  font-size: 3.4rem;
   margin: 0;
-  letter-spacing: -0.01em;
+  line-height: 1.05;
 }
 .who .alias {
-  font-family: var(--serif);
-  font-style: italic;
+  font-family: var(--script);
+  font-size: 1.35rem;
+  font-style: normal;
   color: var(--muted);
   margin: 0.1rem 0 0.4rem;
 }
@@ -295,7 +390,7 @@ main.wrap {
   margin-bottom: 0;
 }
 .card-title {
-  font-size: 1.25rem;
+  font-size: 1.6rem;
 }
 
 /* Posts tab: sidebar + feed */
@@ -332,9 +427,10 @@ main.wrap {
 }
 
 .feature-name {
-  font-family: var(--serif);
+  color: var(--saffron);
+  font-family: var(--script);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.55rem;
   margin-bottom: 0.3rem;
 }
 
@@ -355,10 +451,10 @@ main.wrap {
   margin: 0;
 }
 .post-title {
-  font-size: 1.4rem;
+  font-size: 1.8rem;
 }
 .post-title a {
-  color: var(--cream);
+  color: var(--saffron);
   text-decoration: none;
 }
 .post-title a:hover {
@@ -426,7 +522,7 @@ main.wrap {
   margin-bottom: 0.15rem;
 }
 .timeline .org {
-  color: var(--saffron);
+  color: var(--cream);
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
@@ -560,7 +656,9 @@ main.wrap {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--serif);
+  font-family: var(--script);
+  font-size: 1.45rem;
+  font-weight: 700;
 }
 .topbar nav {
   display: flex;
@@ -574,7 +672,7 @@ main.wrap {
   padding: 2rem 2.25rem;
 }
 .article-head h1 {
-  font-size: 2.25rem;
+  font-size: 2.9rem;
   margin-bottom: 0.3rem;
 }
 .article-head {
@@ -586,7 +684,7 @@ main.wrap {
   line-height: 1.7;
 }
 .prose h2 {
-  font-size: 1.4rem;
+  font-size: 1.9rem;
   margin-top: 1.6em;
 }
 .prose code {
@@ -807,7 +905,7 @@ main.wrap {
     font-size: 2.75rem;
   }
   .who h1 {
-    font-size: 2rem;
+    font-size: 2.6rem;
   }
   .actions {
     justify-content: center;
