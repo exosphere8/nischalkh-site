@@ -1,0 +1,76 @@
+{{/* One favorites card. Takes a dict: item (the YAML entry) and square
+     (true for square pictures, as with the cartoons). */}}
+{{ $i := .item }}
+{{ $shape := cond (.square | default false) "fav-img" "fav-img car-img" }}
+<li class="fav">
+  {{ with $i.images }}
+  <div class="carousel" data-carousel>
+    <div class="carousel-track" tabindex="0" role="region"
+         aria-label="{{ $i.name }} pictures">
+      {{ range $n, $img := . }}
+      {{ $cls := "carousel-slide" }}
+      {{ if $img.graphic }}{{ $cls = print $cls " is-graphic" }}{{ end }}
+      {{ if eq $img.fit "contain" }}{{ $cls = print $cls " is-contain" }}{{ end }}
+      <figure class="{{ $cls }}">
+        <img class="{{ $shape }}"
+             src="{{ printf "img/favorites/%s" $img.src | relURL }}"
+             alt="{{ $img.alt }}" loading="lazy">
+        {{ if $img.graphic }}
+        <button type="button" class="reveal" data-reveal>
+          Graphic: tap to show
+        </button>
+        {{ end }}
+      </figure>
+      {{ end }}
+    </div>
+    {{ if gt (len .) 1 }}
+    <button type="button" class="carousel-btn prev" data-dir="-1"
+            aria-label="Previous picture">&lsaquo;</button>
+    <button type="button" class="carousel-btn next" data-dir="1"
+            aria-label="Next picture">&rsaquo;</button>
+    <p class="carousel-dots" aria-hidden="true">
+      {{ range $n, $img := . -}}
+      <span{{ if eq $n 0 }} class="on"{{ end }}></span>
+      {{- end }}
+    </p>
+    {{ end }}
+  </div>
+  {{ else }}
+  {{ with $i.image }}
+  <img class="{{ $shape }}" src="{{ printf "img/favorites/%s" . | relURL }}"
+       alt="" loading="lazy">
+  {{ end }}
+  {{ end }}
+
+  <h4>{{ $i.name }}</h4>
+  {{ with $i.spec }}<p class="car-spec">{{ . }}</p>{{ end }}
+  {{ with $i.credit }}<p class="car-spec">{{ . }}</p>{{ end }}
+  {{ with $i.line }}<p>{{ . }}</p>{{ end }}
+  {{ with $i.note }}<p>{{ . }}</p>{{ end }}
+  {{ with $i.scenes }}
+  <details class="special">
+    <summary>My favourite scenes</summary>
+    <ul class="scenes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </details>
+  {{ end }}
+  {{ with $i.special }}
+  <details class="special">
+    <summary>What makes it special</summary>
+    <p>{{ . }}</p>
+  </details>
+  {{ end }}
+  {{ with $i.stats }}
+  <dl class="car-stats">
+    {{ range . }}
+    <div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>
+    {{ end }}
+  </dl>
+  {{ end }}
+  {{ with $i.link }}
+  <p class="fav-link">
+    <a class="text-link" href="{{ . }}" target="_blank" rel="noopener">
+      {{ $i.link_label | default "Official page" }}
+    </a>
+  </p>
+  {{ end }}
+</li>

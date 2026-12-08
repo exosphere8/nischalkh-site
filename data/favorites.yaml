@@ -1,26 +1,199 @@
 # Favorites tab. Images live in static/img/favorites/; leave image empty
 # and the card simply shows without one.
+#
+# Cars and bikes: "line" is the short reason on the card, "special" opens
+# on click, "stats" are [label, value] pairs from the official sources,
+# and "link" is the maker's own page.
 
 cartoons:
   - name: Courage the Cowardly Dog
     image: courage.jpg
+    credit: Created by John R. Dilworth, 1999–2002
+    link: https://www.youtube.com/channel/UCxsiZ1drga5K2na09h1yhyg
+    link_label: Official YouTube channel
     note: >-
       Creepy, fun and heartwarming all at the same time. Looking back, the
       imagery was way too gory for a kids' show, yet I loved it growing up
       and I still watch it today.
   - name: Johnny Bravo
     image: johnny-bravo.jpg
+    credit: Created by Van Partible, 1997–2004
+    link: https://en.wikipedia.org/wiki/Johnny_Bravo
+    link_label: Read about it
     note: >-
       Johnny was just cool: stupid and handsome at the same time, and I
       genuinely admired his naivety.
   - name: We Bare Bears
     image: we-bare-bears.jpg
+    credit: Created by Daniel Chong, 2015–2019
+    link: https://www.youtube.com/channel/UCphtEImj6-rPM1OlZYCij8Q
+    link_label: Official YouTube channel
     note: >-
       I watched it from 9th grade to 11th, so it feels cozy and homey to
       me. The drawing style, the California setting and the Golden Gate
       Bridge were so calming. I loved Panda always chatting on his phone,
       and the backstories of the three brothers: Ice Bear's training with
       his master, Grizz's rescue and Panda's past.
+
+tv:
+  - name: The Boys
+    images:
+      - src: the-boys-poster.jpg
+        alt: The Boys final season poster
+        fit: contain
+      - src: the-boys-poster-2.jpg
+        alt: The Boys season 2 poster with Billy Butcher
+        fit: contain
+      - src: the-boys-0.jpg
+        alt: The Boys team
+      - src: the-boys-1.jpg
+        alt: Kimiko in The Boys
+      - src: the-boys-2.jpg
+        alt: A violent scene from The Boys
+        graphic: true
+    link: https://www.primevideo.com/detail/0KIXUZP1VSCY6WC0KHQQ4IT7ZT
+    link_label: Watch on Prime Video
+    note: >-
+      Funny, heartbreaking and cool all at the same time, with plenty of
+      violence and humour. My favourites are Billy Butcher ("Oi,
+      Hughieee!"), Kimiko, who is cute and horrifying at the same time,
+      A-Train, and Soldier Boy, with that nuclear blast from his chest.
+      Frenchie is hilarious, always high, and his name is a bit racist (he's
+      French, so… Frenchie), hahaha. And the Deep's love affair with an
+      octopus was weirdly cute. A-Train has the best character development
+      in the show. He goes from evil to good, and the moment he rushes
+      Mother's Milk to the hospital and a little kid looks at him like a
+      real hero, he truly changes. He died a hero.
+  - name: Breaking Bad
+    images:
+      - src: bb-pilot.jpg
+        alt: Walter White in his underwear in the desert, from the first episode
+        fit: contain
+      - src: bb-knocks.jpg
+        alt: Walter White, "I am the one who knocks"
+      - src: bb-desert.jpg
+        alt: Jesse and Walt in the desert
+      - src: bb-saul.jpg
+        alt: Saul Goodman and Jesse
+      - src: bb-mike.jpg
+        alt: Mike and Jesse
+      - src: bb-science.jpg
+        alt: Jesse, "Yeah, science!"
+        fit: contain
+      - src: bb-todd.jpg
+        alt: Todd in the desert
+      - src: bb-ozymandias.jpg
+        alt: Walt on the ground in the desert, Ozymandias
+      - src: bb-gus.jpg
+        alt: Gus Fring's last scene
+        fit: contain
+        graphic: true
+    link: https://en.wikipedia.org/wiki/Breaking_Bad
+    link_label: Read about it
+    note: >-
+      Everything in it is so carefully shown. Walter White is so talented,
+      and cancer turns him into a money machine. It's funny, heartbreaking,
+      and the chemistry (literally) is top notch. My favourites are Hank,
+      a truly righteous man and my number one, Jesse, Walter White, Saul
+      Goodman, Jesse's friends Badger and Skinny Pete, and Todd, who is so
+      stupid, hahaha. And Gus Fring: an iconic, excellent character played
+      by Giancarlo Esposito, who also played Stan Edgar, the head-popping
+      girl's foster father in The Boys. Excellent acting.
+    scenes:
+      - >-
+        The very first scene: Walt in his underwear in the desert, hearing
+        sirens and thinking it's the police… but it's fire trucks. Scared
+        sh*tless, hahaha, the funniest.
+      - Walt doing the maths, $737,000, so his family is financially free.
+      - '"Yeah, science!" And "Wiiire!" when Walt asks which element comes to
+        mind.'
+      - >-
+        How gory it was at first, like the pink teddy bear missing an eye,
+        and how creepy and scary those openings were.
+      - >-
+        The iconic RV that belonged to Combo's mom, and Combo's death, shot
+        by a kid, Tomás. So heartbreaking.
+      - Walt walking naked into a store to fake a fugue state, hahaha.
+      - >-
+        "Stay out of my territory", with "DLZ" by TV on the Radio playing
+        ("this is beginning to feel like…", the death professor one).
+      - >-
+        Walt letting Jane die when he could have helped her, because he
+        wanted Jesse to stay with him.
+      - >-
+        Skyler and Ted, and Walt hurling a huge potted plant at the window
+        of Ted's office… and it bounces off, hahaha.
+      - Jesse's story of the wooden box he made and traded for weed.
+      - Saul pitching Jesse a nail salon to launder his money, hahaha.
+      - '"I am the one who knocks."'
+      - >-
+        Skyler calling Jesse and getting his voicemail: "Yo yo yo,
+        1-4-8-3 to the 3 to the 6 to the 9… what up, biatch!" Hilarious.
+      - >-
+        Badger and Skinny Pete "helping" Walt as sharpshooters with laser
+        pointers, the funniest scene ever.
+      - >-
+        Ozymandias: Walt crying, and poor Jesse kept captive by the Nazis.
+      - >-
+        Brock's mom, Andrea, killed in front of Jesse because he tried to
+        escape.
+      - Walt building a robot machine gun for his revenge. Fu**ing cool.
+      - >-
+        My favourite song from the show: "Negro y Azul: The Ballad of
+        Heisenberg" by Los Cuates de Sinaloa. Heisenberg got his own
+        narcocorrido!
+  - name: Peaky Blinders
+    images:
+      - src: pb-walk.jpg
+        alt: Arthur, Tommy and Polly walking down the street
+      - src: pb-tommy.jpg
+        alt: Tommy Shelby with a cigarette
+      - src: pb-alfie.jpg
+        alt: Tommy and Alfie Solomons face to face
+      - src: pb-changretta.jpg
+        alt: Luca Changretta and Tommy Shelby
+      - src: pb-bleak-midwinter.jpg
+        alt: Tommy's "In the Bleak Midwinter" story
+        fit: contain
+      - src: pb-house.jpg
+        alt: Tommy walking away as his house explodes
+        fit: contain
+    link: https://www.bbc.co.uk/programmes/b045fz8r
+    link_label: On the BBC
+    note: >-
+      First of all, Arthur saying "Peaky Bloinders" in that Brummie accent,
+      hahaha. I love the Birmingham accent. Then Tommy's visions and his
+      mental war: the war never left his head, and no matter how much he
+      earns, the hole in his heart never fills. My favourite characters
+      are Ada Shelby, Oswald Mosley (Sam Claflin plays the villain
+      perfectly), Alfie Solomons, the clever Jewish gangster, with Tom
+      Hardy excellent in the role, and Luca Changretta and his vengeance,
+      an excellent character played by Adrien Brody, who also played
+      Szpilman in The Pianist. Handsome guy.
+    scenes:
+      - Tommy's iconic walk, with his arms all the way wide.
+      - >-
+        "In the Bleak Midwinter": Tommy's story of being trapped in the
+        tunnels in the war, and his claustrophobia ever since.
+      - >-
+        After the Derby: Tommy about to be shot, smoking what should be his
+        last cigarette and talking about a girl… then he gets a lifeline.
+      - Churchill's cigar, so fat, hahaha.
+      - >-
+        Heartbreaking: John's death, Grace's death, and Arthur killing that
+        poor boy in the boxing ring in his rage.
+      - >-
+        Brilliant Chang's opium standoff in the Garrison, ending with Finn's
+        trousers getting checked to see if he'd peed himself, hahaha,
+        f***ing hilarious.
+      - 'Tommy at his own wedding: "No f***ing fighting!"'
+      - >-
+        The rally where they're about to shoot Mosley, but their sniper gets
+        killed first.
+      - >-
+        The season 5 ending, with Tommy holding a gun to his head in front
+        of Grace and the black horse. Nearly gave me a heart attack.
+      - Tommy blowing up his own house in the final episode.
 
 songs:
   - title: Instant Crush
@@ -47,43 +220,135 @@ songs:
     lang: ne
     note: >-
       यो गीतमा मेरो नाम छ। जति पटक सुने पनि यसको भाइब उस्तै लाग्छ।
+  - title: "Negro y Azul: The Ballad of Heisenberg"
+    artist: Los Cuates de Sinaloa
+    url: >-
+      https://www.youtube.com/results?search_query=Negro+y+Azul+Ballad+of+Heisenberg+Los+Cuates+de+Sinaloa
+    note: >-
+      My favourite song from Breaking Bad. Heisenberg got his own
+      narcocorrido!
 
 cars:
   - name: McLaren P1
     spec: The Weeknd's, from Starboy
-    image: ""
-    note: >-
-      The orange P1 from the Starboy video, the one that is "cleaner than
-      your church shoes". Haha.
+    image: mclaren-p1.jpg
+    link: https://cars.mclaren.com/us-en/legacy/mclaren-p1
+    line: >-
+      The Weeknd's orange P1, cleaner than your church shoes. It's just
+      sexy: low, wide and curvy, like it's moving even when it's parked.
+      And the hybrid kick means zero turbo lag. You press, it goes.
+    special: >-
+      Formula 1–derived hybrid tech and active aerodynamics. The electric
+      motor fills every gap in turbo lag for instant throttle response,
+      while the moving front flaps and the big rear wing reshape the car at
+      speed: up to 600 kg of downforce, or flat in DRS mode for pure
+      straight-line speed.
     stats:
       - [Engine, 3.8 L twin-turbo V8 + electric motor]
-      - [Power, 903 hp]
+      - [Power, 903 hp (916 PS)]
       - [Torque, 900 Nm]
       - [0 to 100 km/h, 2.8 s]
-      - [Top speed, 350 km/h]
+      - [Top speed, 350 km/h (limited)]
+      - [Downforce, up to 600 kg]
+      - [Dry weight, "1,395 kg"]
       - [Made, 375 cars]
   - name: Koenigsegg Regera
     spec: Naked Carbon (KNC)
     image: koenigsegg.jpg
-    note: >-
-      No paint and no clear coat: the raw carbon weave is polished by hand
-      until it shines like metal. One of the rarest finishes there is.
+    link: https://www.koenigsegg.com/model/regera
+    line: >-
+      No paint, no clear coat, just raw carbon that looks carved out of
+      dark metal. It looks mean. 1,500 hp and no gearbox, just one long,
+      endless pull.
+    special: >-
+      Koenigsegg Direct Drive: no gearbox at all, just a single fixed gear.
+      And the Naked Carbon finish: instead of hiding the carbon under clear
+      coat, the thin epoxy layer is polished away by hand to expose the raw
+      weave. It saves about 20 kg and makes the body more resistant to
+      scratches and chips.
     stats:
       - [Engine, 5.0 L twin-turbo V8 + 3 electric motors]
-      - [Gearbox, "None: Koenigsegg Direct Drive"]
-      - [Power, "1,500 hp (on E85)"]
-      - [Torque, "2,000 Nm"]
-      - [0 to 100 km/h, 2.8 s]
-      - [Top speed, about 410 km/h]
+      - [Power, "Over 1,500 hp combined (E85)"]
+      - [V8 alone, "1,100 hp"]
+      - [Torque, "Over 2,000 Nm"]
+      - [Gearbox, "None: Direct Drive"]
+      - [Top speed, About 400 km/h]
   - name: Ford F-150 Raptor R
-    spec: 3rd generation
-    image: ""
-    note: >-
-      A desert-running Baja truck straight from the factory: wide body,
-      flared fenders, steel skid plates and huge all-terrain tyres.
+    spec: 2026, 5.2 L supercharged V8
+    image: ford-f150-raptor-r.jpg
+    link: https://www.me.ford.com/en/are/trucks/f-150/raptor-r/
+    line: >-
+      Big, bulky and loud. A full-size truck that flies over sand dunes
+      like a desert racer. That's raw power, 720 hp of it, and it doesn't
+      care if there's a road or not.
+    special: >-
+      Baja trophy-truck hardware straight from the factory: FOX Live Valve
+      internal-bypass shocks that keep adjusting the damping over brutal
+      terrain, a wide off-road stance and 37-inch tyres, plus a supercharged
+      V8 that launches a full-size truck across the dunes.
     stats:
       - [Engine, 5.2 L supercharged V8]
       - [Power, 720 hp]
-      - [Torque, 868 Nm]
+      - [Torque, 868 Nm (640 lb-ft)]
       - [Tyres, 37-inch all-terrain]
-      - [Suspension travel, 13 in front / 14.1 in rear]
+
+bikes:
+  - name: KTM 1390 Super Adventure S EVO
+    spec: 2026
+    image: ktm-1390.jpg
+    link: https://www.ktm.com/en-np/models/adventure/2026-ktm-1390-superadventuresevo.html
+    line: >-
+      A do-it-all beast. Superbike power on a bike that can cross a whole
+      country, with radar cruise control straight out of the future. Tall,
+      orange and aggressive, it looks ready for anything.
+    special: >-
+      Superbike-level V-twin punch with long-distance brains: WP
+      semi-active suspension reads the road in real time to balance sharp
+      cornering with comfort on the highway, and the front radar comes as
+      standard.
+    stats:
+      - [Engine, "1,350 cc V-twin"]
+      - [Power, 173 PS]
+      - [Torque, 145 Nm]
+      - [Gearbox, 6-speed]
+      - [Suspension, "WP semi-active, 220 mm travel"]
+      - [Tank, 23 L]
+      - [Weight, 227 kg without fuel]
+  - name: Yamaha YZF-R1
+    spec: Crossplane superbike
+    image: yamaha-r1.jpg
+    link: https://yamahamotorsports.com/models/yzf-r1
+    line: >-
+      It's the speed and that slick, sharp design. A MotoGP bike made for
+      the road, and the crossplane engine growls deep instead of screaming
+      like other superbikes.
+    special: >-
+      The MotoGP-derived crossplane crankshaft: its uneven firing order
+      gives strong, linear torque and a deep growl, while a 6-axis IMU
+      measures pitch, roll and yaw to run slide control, wheelie control
+      and cornering ABS.
+    stats:
+      - [Engine, 998 cc crossplane inline-four]
+      - [Power, 200 PS]
+      - [Torque, 113.3 Nm]
+      - [Tank, 17 L]
+      - [Weight, 201 kg wet]
+  - name: Triumph Rocket 3 R
+    spec: Korosi Red
+    image: triumph-rocket-3-r.jpg
+    link: https://www.triumphmotorcycles.com/motorcycles/rocket/rocket-3
+    line: >-
+      Bulky, raw muscle. It has the biggest engine of any production bike,
+      2,458 cc, and it hits 60 mph in 2.73 seconds. It looks like a monster
+      but handles like a much smaller bike.
+    special: >-
+      The world's largest production motorcycle engine, with 221 Nm of
+      torque. Despite its size and huge rear tyre, the aluminium frame,
+      shaft drive and Brembo Stylema brakes let it carve corners like a
+      much smaller bike.
+    stats:
+      - [Engine, "2,458 cc triple"]
+      - [Power, 167 PS]
+      - [Torque, 221 Nm]
+      - [0 to 60 mph, 2.73 s]
+      - [Dry weight, 291 kg]

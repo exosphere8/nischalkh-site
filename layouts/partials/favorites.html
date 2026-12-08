@@ -1,13 +1,17 @@
-{{/* "Favorites" tab: cartoons, songs and dream cars from
-     data/favorites.yaml. Pictures are in static/img/favorites/. */}}
+{{/* "Favorites" tab: cartoons, TV series, songs, dream cars and dream
+     bikes, all from data/favorites.yaml. Pictures are in
+     static/img/favorites/. A card can have one image or a carousel
+     (images:), and a carousel slide marked graphic: true stays blurred
+     until someone taps it. */}}
 {{ $f := site.Data.favorites }}
 {{ if $f }}
 <section id="panel-favorites" class="panel" data-panel="favorites"
          aria-labelledby="favorites-h">
   <div class="card">
     <h2 id="favorites-h">Favorites</h2>
-    <p>A few things I love: the cartoons I grew up with, the songs I keep
-      coming back to and the cars I dream about.</p>
+    <p>A few things I love: the cartoons I grew up with, the TV series
+      and songs I keep coming back to, and the cars and bikes I dream
+      about.</p>
   </div>
 
   {{ with $f.cartoons }}
@@ -15,15 +19,18 @@
     <h3>Cartoons</h3>
     <ul class="fav-grid">
       {{ range . }}
-      <li class="fav">
-        {{ with .image }}
-        <img class="fav-img" src="{{ printf "img/favorites/%s" . | relURL }}"
-             alt="" width="600" height="600" loading="lazy">
-        {{ end }}
-        <h4>{{ .name }}</h4>
-        <p>{{ .note }}</p>
-      </li>
+      {{ partial "fav-card.html" (dict "item" . "square" true) }}
       {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+
+  {{ with $f.tv }}
+  <div class="card">
+    <h3>TV series</h3>
+    <p class="spoiler-note">Spoilers ahead.</p>
+    <ul class="fav-grid fav-wide">
+      {{ range . }}{{ partial "fav-card.html" (dict "item" .) }}{{ end }}
     </ul>
   </div>
   {{ end }}
@@ -57,27 +64,19 @@
   <div class="card">
     <h3>Dream cars</h3>
     <ul class="fav-grid cars">
-      {{ range . }}
-      <li class="fav">
-        {{ with .image }}
-        <img class="fav-img car-img"
-             src="{{ printf "img/favorites/%s" . | relURL }}"
-             alt="" loading="lazy">
-        {{ end }}
-        <h4>{{ .name }}</h4>
-        {{ with .spec }}<p class="car-spec">{{ . }}</p>{{ end }}
-        <p>{{ .note }}</p>
-        {{ with .stats }}
-        <dl class="car-stats">
-          {{ range . }}
-          <div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>
-          {{ end }}
-        </dl>
-        {{ end }}
-      </li>
-      {{ end }}
+      {{ range . }}{{ partial "fav-card.html" (dict "item" .) }}{{ end }}
+    </ul>
+  </div>
+  {{ end }}
+
+  {{ with $f.bikes }}
+  <div class="card">
+    <h3>Dream bikes</h3>
+    <ul class="fav-grid cars">
+      {{ range . }}{{ partial "fav-card.html" (dict "item" .) }}{{ end }}
     </ul>
   </div>
   {{ end }}
 </section>
+<script src="{{ "js/favorites.js" | relURL }}" defer></script>
 {{ end }}

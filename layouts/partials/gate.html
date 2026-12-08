@@ -1,0 +1,25 @@
+{{/* "Wanna know me?" The first thing a new visitor sees. Hidden unless
+     the small script in head.html adds .gate-open; static/js/gate.js
+     runs the answers (and the unicorn war, if they say no). */}}
+<div class="gate" id="gate" role="dialog" aria-modal="true"
+     aria-labelledby="gate-q">
+  <canvas class="gate-war" aria-hidden="true"></canvas>
+  <p class="gate-banner" aria-live="polite" hidden></p>
+  <div class="gate-card">
+    {{ partial "avatar.html" (dict "size" "lg") }}
+    <h2 id="gate-q" class="gate-q">Wanna know me?</h2>
+    <p class="gate-sub">{{ site.Params.bio }}</p>
+    <div class="gate-actions">
+      <button type="button" class="btn btn-gold btn-script" data-gate="yes">
+        Yes, show me
+      </button>
+      <button type="button" class="btn btn-line btn-script" data-gate="no">
+        No
+      </button>
+    </div>
+  </div>
+  <button type="button" class="gate-skip" data-gate="skip" hidden>
+    Skip the war
+  </button>
+</div>
+<script src="{{ "js/gate.js" | relURL }}" defer></script>

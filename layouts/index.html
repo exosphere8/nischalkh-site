@@ -13,7 +13,7 @@
       {{ with $p.bio }}<p class="bio">{{ . }}</p>{{ end }}
     </div>
     <div class="actions">
-      <a class="btn btn-gold" href="#services" data-tab="services">Hire me</a>
+      <a class="btn btn-gold btn-script" href="#services" data-tab="services">Wanna hire me?</a>
       <a class="btn btn-line" href="#contact" data-tab="contact">Message</a>
     </div>
   </div>
@@ -250,5 +250,6 @@
 </main>
 </div>
 {{ if $p.apiURL }}{{ partial "request-form.html" . }}{{ end }}
+{{ partial "gate.html" . }}
 <script src="{{ "js/tabs.js" | relURL }}" defer></script>
 {{ end }}
