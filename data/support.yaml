@@ -1,0 +1,19 @@
+# "Buy me a coffee" tab. A payment option only shows once it has a QR
+# image or an ID. Put QR images in static/img/qr/ and write the file name
+# below, e.g. qr: esewa.png
+methods:
+  - name: eSewa
+    holder: Nischal Khanal
+    id: "9863191775"
+    qr: esewa.png
+  - name: Global IME Bank
+    holder: Nischal Khanal
+    id: "00707010164825"
+    qr: global-ime-bank.png
+  - name: "" # second bank name
+    holder: Nischal Khanal
+    id: ""
+    qr: ""
+
+# A link for supporters abroad (Khalti-Stripe, Payoneer...). Empty hides it.
+international: ""

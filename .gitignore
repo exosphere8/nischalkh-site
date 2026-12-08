@@ -2,3 +2,6 @@
 public/
 resources/_gen/
 .hugo_build.lock
+
+# Original photos stay on my laptop; the site uses static/img/
+images/

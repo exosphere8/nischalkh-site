@@ -1,10 +1,11 @@
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; {{ now.Year }} {{ site.Params.name }}. Built with Hugo, hosted on GitHub Pages.</p>
-    <p>
-      <a href="{{ site.Params.github }}">GitHub</a>
-      <a href="{{ site.Params.linkedin }}">LinkedIn</a>
-      <a href="{{ "index.xml" | relURL }}">RSS</a>
-    </p>
+    <p class="copy">&copy; {{ now.Year }} {{ site.Params.name }}. All rights
+      reserved.</p>
+    <ul class="social-links" aria-label="Social media">
+      {{ range site.Data.socials.personal }}{{ if .url }}
+      <li><a href="{{ .url }}" rel="me noopener">{{ .name }}</a></li>
+      {{ end }}{{ end }}
+    </ul>
   </div>
 </footer>

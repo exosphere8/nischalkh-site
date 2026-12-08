@@ -24,6 +24,7 @@
     <a href="#projects" data-tab="projects">Projects</a>
     <a href="#services" data-tab="services">Services</a>
     <a href="#feedback" data-tab="feedback">Feedback</a>
+    <a href="#coffee" data-tab="coffee">Buy me a coffee</a>
     <a href="#contact" data-tab="contact">Contact</a>
   </nav>
 </header>
@@ -97,10 +98,12 @@
         <li><strong>Books and ideas.</strong> I run Wisdom Worth Applying, where I read books, test their ideas and share what is worth keeping.</li>
         <li><strong>Languages.</strong> English, Nepali and French.</li>
       </ul>
-      <p class="link-row">
-        <a class="text-link" href="https://www.instagram.com/wisdomworthapplying/">Wisdom Worth Applying on Instagram</a>
-        <a class="text-link" href="https://substack.com/@wisdomworthapplying">on Substack</a>
-      </p>
+      <h3>Follow Wisdom Worth Applying</h3>
+      <ul class="link-list">
+        {{ range site.Data.socials.wwa }}{{ if .url }}
+        <li><a class="text-link" href="{{ .url }}" rel="noopener">{{ .name }}</a></li>
+        {{ end }}{{ end }}
+      </ul>
     </div>
   </section>
 
@@ -199,6 +202,9 @@
   <!-- Feedback -->
   {{ partial "feedback.html" . }}
 
+  <!-- Buy me a coffee -->
+  {{ partial "support.html" . }}
+
   <!-- Contact -->
   <section id="panel-contact" class="panel" data-panel="contact" aria-labelledby="contact-h">
     <div class="card">
@@ -208,8 +214,13 @@
         <div><dt>Email</dt><dd><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></dd></div>
         <div><dt>Phone</dt><dd><a href="tel:{{ replace $p.phone "-" "" }}">{{ $p.phone }}</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ $p.whatsapp }}">Message me on WhatsApp</a></dd></div>
-        <div><dt>LinkedIn</dt><dd><a href="{{ $p.linkedin }}">Nischal Khanal</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="{{ $p.github }}">exosphere8</a></dd></div>
+        <div><dt>Social</dt><dd>
+          <ul class="link-list">
+            {{ range site.Data.socials.personal }}{{ if .url }}
+            <li><a href="{{ .url }}" rel="me noopener">{{ .name }}</a></li>
+            {{ end }}{{ end }}
+          </ul>
+        </dd></div>
         <div><dt>Location</dt><dd>{{ $p.location }}</dd></div>
       </dl>
     </div>
