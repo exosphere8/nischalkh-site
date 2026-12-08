@@ -1,0 +1,24 @@
+{{- /* Link from a post to a card on the Favorites tab, so readers can
+       see the pictures, stats and official links:
+
+         {{< fav "breaking-bad" >}}my Breaking Bad card{{< /fav >}}
+
+       The id is the card's name in lowercase with dashes (or its slug in
+       data/favorites.yaml), or a whole section: cartoons, tv, songs,
+       cars or bikes. A wrong id stops the build, so a post can never
+       link to a card that does not exist. */ -}}
+{{- $id := .Get 0 -}}
+{{- $groups := slice "cartoons" "tv" "songs" "cars" "bikes" -}}
+{{- $known := $groups -}}
+{{- range $g := $groups -}}
+  {{- range index site.Data.favorites $g -}}
+    {{- $name := .name | default .title -}}
+    {{- $known = $known | append (.slug | default ($name | urlize)) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not (in $known $id) -}}
+  {{- errorf "%s: no favorite called %q. Known: %s"
+        .Position $id (delimit $known ", ") -}}
+{{- end -}}
+<a href="{{ printf "#fav-%s" $id | relURL }}">{{ .Inner }}</a>
+{{- /* trims the newline, so no space appears before a following comma */ -}}

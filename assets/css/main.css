@@ -1510,6 +1510,22 @@ fieldset.field legend {
   gap: 0.9rem;
   align-items: start;
 }
+/* Posts link straight to a card (/#fav-breaking-bad): leave a little
+   room above it and ring it in gold so it is easy to spot. */
+[id^="fav-"] {
+  scroll-margin-top: 1rem;
+}
+@media (max-width: 820px) {
+  [id^="fav-"] {
+    scroll-margin-top: 4.5rem; /* clear the sticky tab bar */
+  }
+}
+.fav:target,
+.song:target {
+  outline: 2px solid var(--saffron);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
 .song p {
   margin: 0;
 }
