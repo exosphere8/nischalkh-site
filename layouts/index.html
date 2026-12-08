@@ -27,6 +27,8 @@
     <a href="#education" data-tab="education">Education</a>
     <a href="#skills" data-tab="skills">Skills</a>
     <a href="#projects" data-tab="projects">Projects</a>
+    <a href="#vehicle" data-tab="vehicle">My Vehicle</a>
+    <a href="#favorites" data-tab="favorites">Favorites</a>
     <a href="#services" data-tab="services">Services</a>
     <a href="#feedback" data-tab="feedback">Feedback</a>
     <a href="#coffee" data-tab="coffee">Buy me a coffee</a>
@@ -192,6 +194,12 @@
       {{ end }}
     </div>
   </section>
+
+  <!-- My Vehicle -->
+  {{ partial "vehicle.html" . }}
+
+  <!-- Favorites -->
+  {{ partial "favorites.html" . }}
 
   <!-- Services -->
   <section id="panel-services" class="panel" data-panel="services" aria-labelledby="services-h">

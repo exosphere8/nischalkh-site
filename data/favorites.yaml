@@ -1,0 +1,89 @@
+# Favorites tab. Images live in static/img/favorites/; leave image empty
+# and the card simply shows without one.
+
+cartoons:
+  - name: Courage the Cowardly Dog
+    image: courage.jpg
+    note: >-
+      Creepy, fun and heartwarming all at the same time. Looking back, the
+      imagery was way too gory for a kids' show, yet I loved it growing up
+      and I still watch it today.
+  - name: Johnny Bravo
+    image: johnny-bravo.jpg
+    note: >-
+      Johnny was just cool: stupid and handsome at the same time, and I
+      genuinely admired his naivety.
+  - name: We Bare Bears
+    image: we-bare-bears.jpg
+    note: >-
+      I watched it from 9th grade to 11th, so it feels cozy and homey to
+      me. The drawing style, the California setting and the Golden Gate
+      Bridge were so calming. I loved Panda always chatting on his phone,
+      and the backstories of the three brothers: Ice Bear's training with
+      his master, Grizz's rescue and Panda's past.
+
+songs:
+  - title: Instant Crush
+    artist: Daft Punk ft. Julian Casablancas
+    url: https://www.youtube.com/watch?v=a5uQMwRMHcs
+    note: >-
+      It has an early '80s vibe, and Daft Punk made it feel so real that
+      when I first heard it, I thought it was an actual '80s track.
+  - title: Golden Brown
+    artist: The Stranglers
+    url: https://www.youtube.com/watch?v=GmxkNB-QihI
+    note: >-
+      Just cool, especially its double meaning: it could be about heroin,
+      or about love.
+  - title: म र मलाई (Ma Ra Malai)
+    artist: Albatross
+    url: https://www.youtube.com/watch?v=8vcdlGvBugo
+    note: >-
+      The title means "me and for me". It carries a strong vibe of
+      self-love and an unbreakable mindset.
+  - title: निश्चल (Nischal)
+    artist: Albatross
+    url: https://www.youtube.com/results?search_query=Albatross+Nischal
+    lang: ne
+    note: >-
+      यो गीतमा मेरो नाम छ। जति पटक सुने पनि यसको भाइब उस्तै लाग्छ।
+
+cars:
+  - name: McLaren P1
+    spec: The Weeknd's, from Starboy
+    image: ""
+    note: >-
+      The orange P1 from the Starboy video, the one that is "cleaner than
+      your church shoes". Haha.
+    stats:
+      - [Engine, 3.8 L twin-turbo V8 + electric motor]
+      - [Power, 903 hp]
+      - [Torque, 900 Nm]
+      - [0 to 100 km/h, 2.8 s]
+      - [Top speed, 350 km/h]
+      - [Made, 375 cars]
+  - name: Koenigsegg Regera
+    spec: Naked Carbon (KNC)
+    image: koenigsegg.jpg
+    note: >-
+      No paint and no clear coat: the raw carbon weave is polished by hand
+      until it shines like metal. One of the rarest finishes there is.
+    stats:
+      - [Engine, 5.0 L twin-turbo V8 + 3 electric motors]
+      - [Gearbox, "None: Koenigsegg Direct Drive"]
+      - [Power, "1,500 hp (on E85)"]
+      - [Torque, "2,000 Nm"]
+      - [0 to 100 km/h, 2.8 s]
+      - [Top speed, about 410 km/h]
+  - name: Ford F-150 Raptor R
+    spec: 3rd generation
+    image: ""
+    note: >-
+      A desert-running Baja truck straight from the factory: wide body,
+      flared fenders, steel skid plates and huge all-terrain tyres.
+    stats:
+      - [Engine, 5.2 L supercharged V8]
+      - [Power, 720 hp]
+      - [Torque, 868 Nm]
+      - [Tyres, 37-inch all-terrain]
+      - [Suspension travel, 13 in front / 14.1 in rear]
