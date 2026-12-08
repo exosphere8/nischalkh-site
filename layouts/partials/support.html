@@ -1,0 +1,59 @@
+{{/* "Buy me a coffee" tab. Options come from data/support.yaml and only
+     show once they have a QR image or an ID. */}}
+{{ $s := site.Data.support }}
+<section id="panel-coffee" class="panel" data-panel="coffee"
+         aria-labelledby="coffee-h">
+  <div class="card coffee-card">
+    <h2 id="coffee-h">Buy me a coffee</h2>
+    <p>
+      If my lessons, posts or projects helped you, you can buy me a coffee.
+      Every cup keeps me learning, building and sharing. Thank you, it
+      truly means a lot.
+    </p>
+
+    {{ $shown := slice }}
+    {{ range $s.methods }}{{ if or .qr .id }}
+      {{ $shown = $shown | append . }}
+    {{ end }}{{ end }}
+
+    {{ if $shown }}
+    <ul class="pay-list">
+      {{ range $m := $shown }}
+      <li class="pay">
+        {{ with .qr }}
+        <img class="pay-qr" src="{{ printf "img/qr/%s" . | relURL }}"
+             alt="{{ $m.name }} payment QR code" width="220" height="220"
+             loading="lazy">
+        {{ end }}
+        <h3>{{ .name }}</h3>
+        <p class="pay-holder">{{ .holder }}</p>
+        {{ with .id }}
+        <p class="pay-id">
+          <span>{{ . }}</span>
+          <button type="button" class="copy-btn" data-copy="{{ . }}">
+            Copy
+          </button>
+        </p>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    <p class="muted pay-help">
+      Scan a QR with your eSewa, Khalti or banking app, choose any amount,
+      and add a note so I know who to thank.
+    </p>
+    {{ else }}
+    <p class="muted">Payment options are coming soon.</p>
+    {{ end }}
+
+    <script src="{{ "js/copy.js" | relURL }}" defer></script>
+
+    {{ with $s.international }}
+    <p>
+      <a class="btn btn-gold" href="{{ . }}" rel="noopener">
+        Support me from abroad
+      </a>
+    </p>
+    {{ end }}
+  </div>
+</section>

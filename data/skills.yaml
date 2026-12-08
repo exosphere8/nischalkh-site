@@ -1,26 +1,55 @@
 # Skill groups. Add "learning: true" to a skill you are still learning.
+# Only list what you have really used; remove anything that isn't true.
 - group: Backend
   items:
     - name: Python
     - name: FastAPI
     - name: Django
     - name: PostgreSQL
+    - name: SQLite (Cloudflare D1)
     - name: REST APIs
+    - name: Database migrations
     - name: pytest
+    - name: Vitest
 
 - group: DevOps
   items:
     - name: Docker
+    - name: Docker Compose
     - name: GitHub Actions (CI/CD)
-    - name: Git and GitHub
-    - name: Linux
+    - name: Continuous deployment
+    - name: Container registry (GHCR)
+    - name: Health checks and smoke tests
+    - name: One-click rollback
+    - name: Uptime monitoring and alerts
+    - name: Cloudflare Workers
+    - name: Cloudflare DNS
     - name: Render
-    - name: Monitoring and alerts
-    - name: Secret scanning (gitleaks)
+    - name: GitHub Pages
+    - name: Linux
+    - name: Git and GitHub
+    - name: Branch protection and PR reviews
+    - name: Conventional Commits
+    - name: Decision records
     - name: AWS
       learning: true
     - name: Terraform
       learning: true
+    - name: Kubernetes
+      learning: true
+
+- group: Security (DevSecOps)
+  items:
+    - name: Secret scanning (gitleaks)
+    - name: Dependency audits (npm audit)
+    - name: Dependabot updates
+    - name: OAuth 2.0 sign-in (Google)
+    - name: Secure session cookies
+    - name: Hashed session tokens
+    - name: Secret rotation
+    - name: CORS and input validation
+    - name: Bot and spam protection
+    - name: MFA on cloud accounts
 
 - group: Frontend
   items:

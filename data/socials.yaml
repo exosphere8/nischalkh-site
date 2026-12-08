@@ -1,0 +1,36 @@
+# Social links. A link with an empty url is hidden, so paste the address
+# in and it appears on the site.
+
+# Your own profiles: shown in the footer and on the Contact tab.
+personal:
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/nischal-khanal-64aa66447/
+  - name: GitHub
+    url: https://github.com/exosphere8
+  - name: X
+    url: ""
+  - name: Facebook
+    url: ""
+  - name: Instagram
+    url: ""
+  - name: YouTube
+    url: ""
+  - name: TikTok
+    url: ""
+
+# Wisdom Worth Applying: shown on the "Who am I?" tab.
+wwa:
+  - name: YouTube
+    url: ""
+  - name: Instagram
+    url: https://www.instagram.com/wisdomworthapplying/
+  - name: TikTok
+    url: ""
+  - name: Substack
+    url: https://substack.com/@wisdomworthapplying
+  - name: Facebook
+    url: ""
+  - name: X
+    url: ""
+  - name: Reddit
+    url: ""
