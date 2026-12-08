@@ -98,7 +98,7 @@ export const FEEDBACK_ABOUT = ["work", "personal", "website"] as const;
 
 export interface Feedback {
   about: (typeof FEEDBACK_ABOUT)[number];
-  rating: number | null;
+  stars: number | null;
   name: string | null;
   email: string | null;
   message: string;
@@ -119,17 +119,14 @@ export function validateFeedback(body: unknown): FeedbackResult {
   const name = text(data.name);
   const email = text(data.email);
   const message = text(data.message);
-  const ratingText = text(String(data.rating ?? ""));
-  const rating = ratingText ? Number(ratingText) : null;
+  const starsText = text(String(data.stars ?? ""));
+  const stars = starsText ? Number(starsText) : null;
 
   if (!(FEEDBACK_ABOUT as readonly string[]).includes(about))
     errors.about = "Choose what your feedback is about.";
 
-  if (
-    rating !== null &&
-    !(Number.isInteger(rating) && rating >= 1 && rating <= 5)
-  )
-    errors.rating = "Choose a rating from 1 to 5.";
+  if (stars !== null && !(Number.isInteger(stars) && stars >= 1 && stars <= 5))
+    errors.stars = "Choose 1 to 5 stars.";
 
   if (name.length > LIMITS.name) errors.name = "Name is too long.";
 
@@ -146,7 +143,7 @@ export function validateFeedback(body: unknown): FeedbackResult {
     ok: true,
     feedback: {
       about: about as Feedback["about"],
-      rating,
+      stars,
       name: name || null,
       email: email || null,
       message,

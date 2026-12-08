@@ -47,8 +47,16 @@ Status can be `new`, `replied`, `won`, `lost` or `spam`.
 Read the feedback the same way:
 
 ```
-$sql = "SELECT id, created_at, about, rating, name, email, message
+$sql = "SELECT id, created_at, about, stars, name, email, message
   FROM feedback ORDER BY id DESC"
+npx wrangler d1 execute nischalkh-db --remote --command $sql
+```
+
+Average stars and how many people left feedback:
+
+```
+$sql = "SELECT ROUND(AVG(stars), 1) AS average_stars, COUNT(stars) AS rated,
+  COUNT(*) AS total FROM feedback"
 npx wrangler d1 execute nischalkh-db --remote --command $sql
 ```
 

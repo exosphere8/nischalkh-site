@@ -100,7 +100,7 @@ describe("POST /api/feedback", () => {
     const e = env();
     const res = await worker.fetch(
       post(
-        { about: "work", rating: 5, message: "Clear lessons." },
+        { about: "work", stars: 5, message: "Clear lessons." },
         undefined,
         "/api/feedback",
       ),

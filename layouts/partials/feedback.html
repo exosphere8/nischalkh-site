@@ -33,7 +33,7 @@
         <legend>Rating <span class="optional">(optional)</span></legend>
         <div class="stars">
           {{ range seq 5 -1 1 }}
-          <input type="radio" id="fb-star-{{ . }}" name="rating" value="{{ . }}">
+          <input type="radio" id="fb-star-{{ . }}" name="stars" value="{{ . }}">
           <label for="fb-star-{{ . }}" title="{{ . }} out of 5">
             <span aria-hidden="true">&#9733;</span>
             <span class="visually-hidden">{{ . }} out of 5</span>
