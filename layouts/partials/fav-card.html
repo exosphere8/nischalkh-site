@@ -1,8 +1,10 @@
 {{/* One favorites card. Takes a dict: item (the YAML entry) and square
-     (true for square pictures, as with the cartoons). */}}
+     (true for square pictures, as with the cartoons). Each card has an
+     id, fav-<name in lowercase with dashes> (or fav-<slug>), so posts
+     can link straight to it with the fav shortcode. */}}
 {{ $i := .item }}
 {{ $shape := cond (.square | default false) "fav-img" "fav-img car-img" }}
-<li class="fav">
+<li class="fav" id="fav-{{ $i.slug | default ($i.name | urlize) }}">
   {{ with $i.images }}
   <div class="carousel" data-carousel>
     <div class="carousel-track" tabindex="0" role="region"

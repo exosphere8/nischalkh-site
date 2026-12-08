@@ -1,5 +1,8 @@
 // Profile tabs. Shows one section at a time and keeps the address in
 // sync, so links like nischalkh.com.np/#projects open the right tab.
+// A link can also point at something inside a tab, such as
+// /#fav-breaking-bad from a post: that opens Favorites and scrolls to
+// the card.
 // Sections are named panel-<tab>, so the browser never jumps past the
 // profile header when a link opens a tab.
 // Without JavaScript every section is simply shown one after another.
@@ -58,9 +61,15 @@
     }
   });
 
-  window.addEventListener("popstate", function () {
-    show(location.hash.slice(1), false);
-  });
+  function route() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && ids.indexOf(id) === -1 && document.getElementById(id);
+    var panel = target && target.closest(".panel");
+    if (!panel) return show(id, false);
+    show(panel.dataset.panel, false);
+    target.scrollIntoView({ block: "start" });
+  }
 
-  show(location.hash.slice(1), false);
+  window.addEventListener("popstate", route);
+  route();
 })();

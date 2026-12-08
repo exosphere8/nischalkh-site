@@ -15,7 +15,7 @@
   </div>
 
   {{ with $f.cartoons }}
-  <div class="card">
+  <div class="card" id="fav-cartoons">
     <h3>Cartoons</h3>
     <ul class="fav-grid">
       {{ range . }}
@@ -26,7 +26,7 @@
   {{ end }}
 
   {{ with $f.tv }}
-  <div class="card">
+  <div class="card" id="fav-tv">
     <h3>TV series</h3>
     <p class="spoiler-note">Spoilers ahead.</p>
     <ul class="fav-grid fav-wide">
@@ -36,11 +36,11 @@
   {{ end }}
 
   {{ with $f.songs }}
-  <div class="card">
+  <div class="card" id="fav-songs">
     <h3>Songs</h3>
     <ol class="songs">
       {{ range . }}
-      <li class="song">
+      <li class="song" id="fav-{{ .slug | default (.title | urlize) }}">
         <a class="song-play" href="{{ .url }}" target="_blank" rel="noopener"
            aria-label="Listen to {{ .title }} on YouTube">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -61,7 +61,7 @@
   {{ end }}
 
   {{ with $f.cars }}
-  <div class="card">
+  <div class="card" id="fav-cars">
     <h3>Dream cars</h3>
     <ul class="fav-grid cars">
       {{ range . }}{{ partial "fav-card.html" (dict "item" .) }}{{ end }}
@@ -70,7 +70,7 @@
   {{ end }}
 
   {{ with $f.bikes }}
-  <div class="card">
+  <div class="card" id="fav-bikes">
     <h3>Dream bikes</h3>
     <ul class="fav-grid cars">
       {{ range . }}{{ partial "fav-card.html" (dict "item" .) }}{{ end }}

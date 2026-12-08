@@ -114,9 +114,7 @@ tv:
         The iconic RV that belonged to Combo's mom, and Combo's death, shot
         by a kid, Tomás. So heartbreaking.
       - Walt walking naked into a store to fake a fugue state, hahaha.
-      - >-
-        "Stay out of my territory", with "DLZ" by TV on the Radio playing
-        ("this is beginning to feel like…", the death professor one).
+      - '"Stay out of my territory", with "DLZ" by TV on the Radio playing.'
       - >-
         Walt letting Jane die when he could have helped her, because he
         wanted Jesse to stay with him.
@@ -197,33 +195,37 @@ tv:
 
 songs:
   - title: Instant Crush
+    slug: instant-crush
     artist: Daft Punk ft. Julian Casablancas
     url: https://www.youtube.com/watch?v=a5uQMwRMHcs
     note: >-
       It has an early '80s vibe, and Daft Punk made it feel so real that
       when I first heard it, I thought it was an actual '80s track.
   - title: Golden Brown
+    slug: golden-brown
     artist: The Stranglers
     url: https://www.youtube.com/watch?v=GmxkNB-QihI
     note: >-
       Just cool, especially its double meaning: it could be about heroin,
       or about love.
   - title: म र मलाई (Ma Ra Malai)
+    slug: ma-ra-malai
     artist: Albatross
     url: https://www.youtube.com/watch?v=8vcdlGvBugo
     note: >-
       The title means "me and for me". It carries a strong vibe of
       self-love and an unbreakable mindset.
   - title: निश्चल (Nischal)
+    slug: nischal
     artist: Albatross
     url: https://www.youtube.com/results?search_query=Albatross+Nischal
     lang: ne
     note: >-
       यो गीतमा मेरो नाम छ। जति पटक सुने पनि यसको भाइब उस्तै लाग्छ।
   - title: "Negro y Azul: The Ballad of Heisenberg"
+    slug: negro-y-azul
     artist: Los Cuates de Sinaloa
-    url: >-
-      https://www.youtube.com/results?search_query=Negro+y+Azul+Ballad+of+Heisenberg+Los+Cuates+de+Sinaloa
+    url: https://www.youtube.com/watch?v=HHF0xlf-bjY
     note: >-
       My favourite song from Breaking Bad. Heisenberg got his own
       narcocorrido!
@@ -234,8 +236,9 @@ cars:
     image: mclaren-p1.jpg
     link: https://cars.mclaren.com/us-en/legacy/mclaren-p1
     line: >-
-      The Weeknd's orange P1, cleaner than your church shoes. It's just
-      sexy: low, wide and curvy, like it's moving even when it's parked.
+      The Weeknd's orange P1, the car he name-drops in "Starboy". It's
+      just sexy: low, wide and curvy, like it's moving even when it's
+      parked.
       And the hybrid kick means zero turbo lag. You press, it goes.
     special: >-
       Formula 1–derived hybrid tech and active aerodynamics. The electric
