@@ -23,7 +23,7 @@ enableRobotsTXT = true
   # Request form. apiURL is the address of the Cloudflare Worker in api/,
   # for example "https://nischalkh-api.<you>.workers.dev". While it is
   # empty, "Ask about this" just opens an email instead of the form.
-  apiURL = ""
+  apiURL = "https://nischalkh-api.nischalkh.workers.dev"
   # Cloudflare Turnstile site key (spam check). Optional.
   turnstileSiteKey = ""
 

@@ -14,8 +14,7 @@ ALLOWED_ORIGINS = """\
 [[d1_databases]]
 binding = "DB"
 database_name = "nischalkh-db"
-# Paste the id printed by "npx wrangler d1 create nischalkh-db" here.
-database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+database_id = "9df83dbc-80a5-42db-91eb-4475272dd0f9"
 migrations_dir = "migrations"
 
 [observability]
