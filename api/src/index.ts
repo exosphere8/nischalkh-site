@@ -1,4 +1,4 @@
-// nischalkh-api: saves service requests and feedback from nischalkh.com.np
+// nischalkh-api: saves service requests and feedback from khanal-nischal.com.np
 // into D1.
 //
 //   GET  /api/health    -> {"ok": true} when the database answers
