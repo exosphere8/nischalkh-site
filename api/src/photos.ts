@@ -1,6 +1,6 @@
-// Where post photos are kept. Workers KV for now (no card needed on the
-// Cloudflare account); everything that touches storage is in this file,
-// so moving to R2 later changes only this file and wrangler.toml.
+// Where post photos are kept: the R2 bucket nischalkh-photos. Everything
+// that touches storage is in this file, so changing the store later changes
+// only this file and wrangler.toml.
 
 import type { Env } from "./http";
 import { randomHex } from "./http";
@@ -51,24 +51,25 @@ export async function savePhoto(
   bytes: Uint8Array,
   type: PhotoType,
 ): Promise<void> {
-  await env.PHOTOS.put(`photo:${name}`, bytes, {
-    metadata: { type },
+  await env.PHOTOS.put(`photos/${name}`, bytes, {
+    httpMetadata: { contentType: type },
   });
 }
 
 export async function loadPhoto(
   env: Env,
   name: string,
-): Promise<{ bytes: ArrayBuffer; type: string } | null> {
-  const { value, metadata } = await env.PHOTOS.getWithMetadata<{
-    type: string;
-  }>(`photo:${name}`, "arrayBuffer");
-  if (!value) return null;
-  return { bytes: value, type: metadata?.type ?? "application/octet-stream" };
+): Promise<{ body: ReadableStream; type: string } | null> {
+  const object = await env.PHOTOS.get(`photos/${name}`);
+  if (!object) return null;
+  return {
+    body: object.body,
+    type: object.httpMetadata?.contentType ?? "application/octet-stream",
+  };
 }
 
 export async function deletePhoto(env: Env, name: string): Promise<void> {
-  await env.PHOTOS.delete(`photo:${name}`);
+  await env.PHOTOS.delete(`photos/${name}`);
 }
 
 export function photoUrl(apiOrigin: string, name: string): string {

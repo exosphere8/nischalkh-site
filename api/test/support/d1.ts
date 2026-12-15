@@ -64,22 +64,31 @@ export function makeD1() {
   };
 }
 
-// A stand-in for Workers KV that keeps values in memory.
-export function makeKv() {
-  const store = new Map<string, { value: ArrayBuffer; metadata: unknown }>();
+// A stand-in for an R2 bucket that keeps objects in memory.
+export function makeR2() {
+  const store = new Map<
+    string,
+    { value: Uint8Array; httpMetadata: { contentType?: string } }
+  >();
   return {
     store,
-    async put(key: string, value: Uint8Array, opts?: { metadata?: unknown }) {
+    async put(
+      key: string,
+      value: Uint8Array,
+      opts?: { httpMetadata?: { contentType?: string } },
+    ) {
       store.set(key, {
-        value: value.slice().buffer as ArrayBuffer,
-        metadata: opts?.metadata ?? null,
+        value: value.slice(),
+        httpMetadata: opts?.httpMetadata ?? {},
       });
     },
-    async getWithMetadata(key: string) {
+    async get(key: string) {
       const hit = store.get(key);
-      return hit
-        ? { value: hit.value, metadata: hit.metadata }
-        : { value: null, metadata: null };
+      if (!hit) return null;
+      return {
+        body: new Blob([hit.value]).stream(),
+        httpMetadata: hit.httpMetadata,
+      };
     },
     async delete(key: string) {
       store.delete(key);

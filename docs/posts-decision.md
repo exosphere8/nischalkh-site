@@ -31,9 +31,10 @@ Visitors can only read posts. No likes or comments yet.
    once to read who signed in, then thrown away.
 4. **Photos** are shrunk in the browser (at most 1600 pixels, WebP or JPEG)
    before upload, which also strips the camera's location data. They are
-   stored in Workers KV for now, because KV needs no card on the Cloudflare
-   account. All storage calls sit in `api/src/photos.ts`, so moving to R2
-   later changes one file.
+   stored in the Cloudflare R2 bucket `nischalkh-photos`, which is made for
+   files and is free up to 10 GB a month. R2 needs a card or PayPal on the
+   Cloudflare account; I am charged only above the free allowance. All
+   storage calls sit in `api/src/photos.ts`.
 5. **Links** in a post get a preview card. The Worker reads the linked
    page's title, description and image when the post is saved.
 6. **Posting feels instant, and the pages stay real.** A new post shows in
@@ -54,8 +55,8 @@ Visitors can only read posts. No likes or comments yet.
   protected and accepts only pull requests, so every post would need one.
 - **Loading posts only in the browser**: instant, but search engines and
   share previews would see an empty page.
-- **Cloudflare R2 for photos**: the better store for files, but it may ask
-  for a card before the first bucket. It stays the plan for later.
+- **Workers KV for photos**: needs no card, but it is made for small
+  values, not files, and allows only 1,000 writes a day on the free plan.
 
 ## Security
 
@@ -74,5 +75,6 @@ Visitors can only read posts. No likes or comments yet.
   if the API is down the build stops and the live site stays as it was.
 - Pull request checks build the site without posts, which is enough to
   prove the templates work.
-- One-time setup: a GitHub OAuth app, three secrets on the Worker, the
-  `PHOTOS` KV namespace, and the api subdomain (steps in `api/README.md`).
+- One-time setup: R2 turned on, the `nischalkh-photos` bucket, a GitHub
+  OAuth app, three secrets on the Worker, and the api subdomain (steps in
+  `api/README.md`).

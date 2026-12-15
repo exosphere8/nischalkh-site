@@ -2,7 +2,7 @@
 
 A small Cloudflare Worker that saves service requests, feedback and the Posts
 tab's posts into a Cloudflare D1 database (SQLite), and post photos into
-Workers KV. Free on the Workers Free plan. Live at
+Cloudflare R2. Free within the free allowances. Live at
 https://api.khanal-nischal.com.np.
 
 - `POST /api/inquiry` saves one request; `POST /api/feedback` one piece of
@@ -83,9 +83,10 @@ Cloudflare Turnstile (free):
 Do these once, in this order. The domain khanal-nischal.com.np must already
 show Active in Cloudflare.
 
-1. Create the photo store: `npx wrangler kv namespace create PHOTOS`. Paste
-   the `id` it prints into `wrangler.toml`, in place of
-   `PASTE_THE_PHOTOS_KV_ID_HERE`.
+1. Turn on R2: in the Cloudflare dashboard open R2 Object Storage and
+   follow the steps (it may ask for a card or PayPal; nothing is charged
+   below the free allowance). Then create the photo bucket:
+   `npx wrangler r2 bucket create nischalkh-photos`
 2. Create the posts tables: `npm run db:migrate:remote`
 3. Make a GitHub OAuth app for the admin sign-in. On GitHub: Settings,
    Developer settings, OAuth Apps, New OAuth App.
@@ -127,7 +128,8 @@ migrations, deploys and checks `/api/health`. It needs:
 - Repository variable `API_URL`: `https://api.khanal-nischal.com.np`.
 
 If a deploy from GitHub fails on the custom domain, give the token
-"Zone, DNS, Edit" for khanal-nischal.com.np as well.
+"Zone, DNS, Edit" for khanal-nischal.com.np as well; if it fails on the
+photo bucket, add "Account, Workers R2 Storage, Edit".
 
 ## Work on it locally
 

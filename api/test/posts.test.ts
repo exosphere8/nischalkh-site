@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import worker, { type Env } from "../src/index";
 import { sha256Hex, utcNow } from "../src/http";
-import { makeD1, makeKv } from "./support/d1";
+import { makeD1, makeR2 } from "./support/d1";
 
 const SITE = "https://khanal-nischal.com.np";
 const API = "https://api.khanal-nischal.com.np";
@@ -9,10 +9,10 @@ const TOKEN = "a".repeat(64);
 
 function setup(deployToken?: string) {
   const db = makeD1();
-  const kv = makeKv();
+  const bucket = makeR2();
   const env = {
     DB: db as any,
-    PHOTOS: kv as any,
+    PHOTOS: bucket as any,
     ALLOWED_ORIGINS: `${SITE},http://localhost:1313`,
     SITE_URL: SITE,
     SITE_REPO: "exosphere8/nischalkh-site",
@@ -24,7 +24,7 @@ function setup(deployToken?: string) {
     waitUntil: (p: Promise<unknown>) => waits.push(p),
     passThroughOnException: () => undefined,
   } as unknown as ExecutionContext;
-  return { db, kv, env, ctx, waits };
+  return { db, bucket, env, ctx, waits };
 }
 
 async function signIn(db: ReturnType<typeof makeD1>, githubId = 101312106) {
@@ -351,7 +351,7 @@ describe("photos", () => {
   });
 
   it("deletes a post's photos with the post", async () => {
-    const { env, db, kv } = setup();
+    const { env, db, bucket } = setup();
     await signIn(db);
     const up = await worker.fetch(
       admin("/api/admin/photos?w=10&h=10", {
@@ -374,12 +374,12 @@ describe("photos", () => {
     );
     const { post } = (await made.json()) as any;
     expect(post.photos[0].alt).toBe("Board");
-    expect(kv.store.size).toBe(1);
+    expect(bucket.store.size).toBe(1);
     await worker.fetch(
       admin(`/api/admin/posts/${post.id}`, { method: "DELETE" }),
       env,
     );
-    expect(kv.store.size).toBe(0);
+    expect(bucket.store.size).toBe(0);
   });
 
   it("answers 404 for a name that is not a photo", async () => {

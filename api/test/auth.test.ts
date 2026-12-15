@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import worker, { type Env } from "../src/index";
-import { makeD1, makeKv } from "./support/d1";
+import { makeD1, makeR2 } from "./support/d1";
 
 const API = "https://api.khanal-nischal.com.np";
 
@@ -8,7 +8,7 @@ function setup() {
   const db = makeD1();
   const env = {
     DB: db as any,
-    PHOTOS: makeKv() as any,
+    PHOTOS: makeR2() as any,
     ALLOWED_ORIGINS: "https://khanal-nischal.com.np",
     SITE_URL: "https://khanal-nischal.com.np",
     SITE_REPO: "exosphere8/nischalkh-site",

@@ -274,7 +274,7 @@ export async function servePhoto(env: Env, name: string): Promise<Response> {
   }
   const photo = await loadPhoto(env, name);
   if (!photo) return json({ ok: false, error: "No such photo." }, 404);
-  return new Response(photo.bytes, {
+  return new Response(photo.body, {
     headers: {
       "Content-Type": photo.type,
       "Cache-Control": "public, max-age=31536000, immutable",

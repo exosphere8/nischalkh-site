@@ -1,5 +1,5 @@
 # Cloudflare Worker that saves the website's forms and posts into a D1
-# (SQLite) database, and its post photos into KV. Setup steps are in
+# (SQLite) database, and its post photos into R2. Setup steps are in
 # api/README.md.
 name = "nischalkh-api"
 main = "src/index.ts"
@@ -33,11 +33,11 @@ database_name = "nischalkh-db"
 database_id = "9df83dbc-80a5-42db-91eb-4475272dd0f9"
 migrations_dir = "migrations"
 
-# Post photos (see src/photos.ts). Create it once with
-# `npx wrangler kv namespace create PHOTOS` and paste the id it prints.
-[[kv_namespaces]]
+# Post photos (see src/photos.ts). Create the bucket once with
+# `npx wrangler r2 bucket create nischalkh-photos`.
+[[r2_buckets]]
 binding = "PHOTOS"
-id = "PASTE_THE_PHOTOS_KV_ID_HERE"
+bucket_name = "nischalkh-photos"
 
 [observability]
 enabled = true

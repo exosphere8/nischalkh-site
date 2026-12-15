@@ -3,7 +3,7 @@
 
 export interface Env {
   DB: D1Database;
-  PHOTOS: KVNamespace;
+  PHOTOS: R2Bucket;
   ALLOWED_ORIGINS: string;
   SITE_URL: string;
   SITE_REPO: string;
