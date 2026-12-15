@@ -1,4 +1,4 @@
-# nischalkh.com.np
+# khanal-nischal.com.np
 
 My personal website: profile, job experience, skills, projects, services and
 blog. Built with [Hugo](https://gohugo.io) and published to GitHub Pages by
@@ -69,4 +69,5 @@ in `hugo.toml`, the button opens an email instead.
 - `.github/workflows/deploy-api.yml` tests the API on every pull request and
   deploys it to Cloudflare when `api/` changes on `main`.
 
-The domain nischalkh.com.np points to GitHub Pages through Cloudflare DNS.
+The domain khanal-nischal.com.np points to GitHub Pages through Cloudflare
+DNS.

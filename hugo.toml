@@ -1,5 +1,5 @@
 # Site settings. Change your details in [params] below.
-baseURL = "https://nischalkh.com.np/"
+baseURL = "https://khanal-nischal.com.np/"
 languageCode = "en"
 title = "Nischal Khanal"
 enableRobotsTXT = true

@@ -1,5 +1,5 @@
 // Profile tabs. Shows one section at a time and keeps the address in
-// sync, so links like nischalkh.com.np/#projects open the right tab.
+// sync, so links like khanal-nischal.com.np/#projects open the right tab.
 // A link can also point at something inside a tab, such as
 // /#fav-breaking-bad from a post: that opens Favorites and scrolls to
 // the card.

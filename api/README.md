@@ -66,7 +66,7 @@ A hidden field already stops simple bots. For stronger protection, turn on
 Cloudflare Turnstile (free):
 
 1. In the Cloudflare dashboard open Turnstile and add a widget for
-   `nischalkh.com.np` (and `exosphere8.github.io` while you test).
+   `khanal-nischal.com.np` (and `exosphere8.github.io` while you test).
 2. Put the site key in `../hugo.toml` as `turnstileSiteKey`.
 3. Save the secret key in the Worker: `npx wrangler secret put TURNSTILE_SECRET`
 

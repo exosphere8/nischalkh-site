@@ -16,10 +16,15 @@ Nepali citizens can get a `.com.np` domain **for free** from Mercantile at
 register.com.np. You send a scan of your citizenship and a short cover letter,
 and the domain usually gets approved within a few days.
 
+Two lessons from my own application. The name has to match your citizenship:
+nischalkh.com.np was turned down, so this site lives at khanal-nischal.com.np.
+And keep file names plain, like `CoverLetter.jpg`: a name with spaces, dots
+or dashes gets the request rejected.
+
 ## DNS with Cloudflare
 
 **Cloudflare's free plan** runs the DNS. It answers the question "where does
-nischalkh.com.np live?" and also gives the site **free HTTPS**.
+khanal-nischal.com.np live?" and also gives the site **free HTTPS**.
 
 ## Hugo
 

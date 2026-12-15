@@ -22,7 +22,7 @@ function fakeDb() {
 function env(db = fakeDb(), secret?: string): Env & { DB: any } {
   return {
     DB: db as any,
-    ALLOWED_ORIGINS: "https://nischalkh.com.np,http://localhost:1313",
+    ALLOWED_ORIGINS: "https://khanal-nischal.com.np,http://localhost:1313",
     TURNSTILE_SECRET: secret,
   };
 }
@@ -36,7 +36,7 @@ const body = {
 
 function post(
   data: unknown,
-  origin = "https://nischalkh.com.np",
+  origin = "https://khanal-nischal.com.np",
   path = "/api/inquiry",
 ) {
   return new Request("https://api.test" + path, {
@@ -52,7 +52,7 @@ describe("POST /api/inquiry", () => {
     const res = await worker.fetch(post(body), e);
     expect(res.status).toBe(201);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe(
-      "https://nischalkh.com.np",
+      "https://khanal-nischal.com.np",
     );
     expect(e.DB.saved).toHaveLength(1);
   });
