@@ -22,7 +22,11 @@ function fakeDb() {
 function env(db = fakeDb(), secret?: string): Env & { DB: any } {
   return {
     DB: db as any,
+    PHOTOS: {} as any,
     ALLOWED_ORIGINS: "https://khanal-nischal.com.np,http://localhost:1313",
+    SITE_URL: "https://khanal-nischal.com.np",
+    SITE_REPO: "exosphere8/nischalkh-site",
+    ADMIN_GITHUB_ID: "101312106",
     TURNSTILE_SECRET: secret,
   };
 }
