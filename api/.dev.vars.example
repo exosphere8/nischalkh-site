@@ -1,3 +1,12 @@
 # Copy this file to .dev.vars for local testing. Never commit .dev.vars.
 # Leave TURNSTILE_SECRET empty to skip the spam check on your laptop.
 TURNSTILE_SECRET=
+
+# Admin sign-in on your laptop needs its own GitHub OAuth app whose callback
+# URL is http://localhost:8787/auth/github/callback (see README.md).
+SITE_URL=http://localhost:1313
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+# Leave empty on your laptop, so a test post never rebuilds the live site.
+GITHUB_DEPLOY_TOKEN=

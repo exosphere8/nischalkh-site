@@ -1,21 +1,43 @@
-# Cloudflare Worker that saves service requests from the website into a
-# D1 (SQLite) database. Setup steps are in api/README.md.
+# Cloudflare Worker that saves the website's forms and posts into a D1
+# (SQLite) database, and its post photos into R2. Setup steps are in
+# api/README.md.
 name = "nischalkh-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# Sites allowed to send requests. Add more with commas.
+# The API's own address. The admin sign-in cookie only works on an address
+# under khanal-nischal.com.np (docs/posts-decision.md). The old
+# *.workers.dev address keeps working too.
+workers_dev = true
+routes = [{ pattern = "api.khanal-nischal.com.np", custom_domain = true }]
+
 [vars]
+# Sites allowed to send requests. Add more with commas.
 ALLOWED_ORIGINS = """\
   https://khanal-nischal.com.np,\
   https://exosphere8.github.io,\
   http://localhost:1313"""
+# Where a post's own page lives, and where sign-in sends me back to.
+SITE_URL = "https://khanal-nischal.com.np"
+# The repository whose Deploy site workflow rebuilds the post pages.
+SITE_REPO = "exosphere8/nischalkh-site"
+# The only GitHub account that may write posts: exosphere8, by its user id.
+ADMIN_GITHUB_ID = "101312106"
+# Secrets, set with `npx wrangler secret put <NAME>` (never in this file):
+# GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GITHUB_DEPLOY_TOKEN,
+# and TURNSTILE_SECRET if Turnstile is on.
 
 [[d1_databases]]
 binding = "DB"
 database_name = "nischalkh-db"
 database_id = "9df83dbc-80a5-42db-91eb-4475272dd0f9"
 migrations_dir = "migrations"
+
+# Post photos (see src/photos.ts). Create the bucket once with
+# `npx wrangler r2 bucket create nischalkh-photos`.
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "nischalkh-photos"
 
 [observability]
 enabled = true

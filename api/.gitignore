@@ -1,3 +1,6 @@
 node_modules/
 .wrangler/
 .dev.vars
+
+# Made by scripts/import-posts.mjs; run it again to recreate.
+scripts/import-posts.sql
