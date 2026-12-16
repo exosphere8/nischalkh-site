@@ -1,15 +1,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ $title := site.Title }}
-{{ if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end }}
+{{ if not .IsHome }}{{ $title = printf "%s | %s" (partial "post-name.html" .) site.Title }}{{ end }}
 <title>{{ $title }}</title>
 {{ $desc := site.Params.description }}
-{{ with .Description }}{{ $desc = . }}{{ end }}
+{{ with or .Description .Params.summary }}{{ $desc = . }}{{ end }}
 <meta name="description" content="{{ $desc }}">
+{{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
+{{/* A post with photos shows its first one when the link is shared. */}}
+{{ with .Params.photos }}{{ with index . 0 }}
+<meta property="og:image" content="{{ .url }}">
+{{ with .alt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+{{ end }}{{ end }}
 <meta name="theme-color" content="#0B4F5C">
 <link rel="canonical" href="{{ .Permalink }}">
 {{/* NK monogram. Browsers that read SVG icons use favicon.svg; the rest

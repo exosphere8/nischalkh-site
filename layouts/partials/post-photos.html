@@ -1,0 +1,24 @@
+{{/* A post's photos. In the feed ("limit" 4) the first four sit in a grid
+     and the fourth shows how many more there are; the rest stay in the
+     page, hidden, so the photo viewer (static/js/posts.js) can step
+     through all of them. On the post's own page every photo shows.
+     Each photo links to the full picture, so it opens without JavaScript
+     too. */}}
+{{ $photos := .photos | default slice }}
+{{ $limit := .limit | default 0 }}
+{{ $n := len $photos }}
+{{ if $n }}
+{{ $shown := $n }}
+{{ if and $limit (gt $n $limit) }}{{ $shown = $limit }}{{ end }}
+<div class="photos photos-{{ $shown }}{{ if not $limit }} photos-all{{ end }}">
+  {{ range $i, $p := $photos }}
+  <a class="photo" href="{{ $p.url }}"{{ if ge $i $shown }} hidden{{ end }}>
+    <img src="{{ $p.url }}" alt="{{ $p.alt }}" width="{{ $p.width }}"
+      height="{{ $p.height }}" loading="lazy" decoding="async">
+    {{ if and (eq (add $i 1) $shown) (gt $n $shown) }}
+    <span class="photo-more" aria-hidden="true">+{{ sub $n $shown }}</span>
+    {{ end }}
+  </a>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,8 @@
+{{/* Loads static/js/posts.js, which keeps the feed and post pages up to
+     date between builds, folds long posts and opens the photo viewer. It
+     draws new posts with the same name and photo as the built ones. */}}
+{{ $avatar := "" }}
+{{ if fileExists "static/img/profile.jpg" }}{{ $avatar = "img/profile.jpg" | relURL }}{{ end }}
+<script src="{{ "js/posts.js" | relURL }}" data-api="{{ site.Params.apiURL }}"
+  data-base="{{ "" | relURL }}" data-author="{{ site.Params.name }}"
+  data-avatar="{{ $avatar }}" defer></script>

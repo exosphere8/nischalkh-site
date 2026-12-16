@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cardFromHtml } from "../src/links";
 import { plainText, renderMarkdown } from "../src/markdown";
 import { sniffImage } from "../src/photos";
+import { slugify } from "../src/posts";
 
 const SITE = "https://khanal-nischal.com.np";
 
@@ -95,5 +96,22 @@ describe("sniffImage", () => {
       ),
     ).toBe("image/png");
     expect(sniffImage(new TextEncoder().encode("<svg>"))).toBeNull();
+  });
+});
+
+describe("slugify", () => {
+  it("makes short, plain addresses", () => {
+    expect(slugify("Café déjà vu!")).toBe("cafe-deja-vu");
+    expect(slugify("  KhanalChess is live  ")).toBe("khanalchess-is-live");
+  });
+
+  it("stops a long address at the last whole word in 60 letters", () => {
+    expect(
+      slugify(
+        "Played a rapid game on KhanalChess tonight and won with a knight fork",
+      ),
+    ).toBe("played-a-rapid-game-on-khanalchess-tonight-and-won-with-a");
+    expect(slugify("x".repeat(60) + " yy")).toBe("x".repeat(60));
+    expect(slugify("a".repeat(70))).toBe("a".repeat(60));
   });
 });

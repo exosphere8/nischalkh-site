@@ -33,6 +33,11 @@ jobs:
             "${base}/v${HUGO_VERSION}/${file}"
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
 
+      # The real posts come from the API when the site deploys. Here the
+      # build uses a small sample, so it never depends on the live API.
+      - name: Use the sample posts
+        run: cp testdata/posts.json data/posts.json
+
       - name: Build
         run: hugo --gc --minify --panicOnWarning
 
@@ -40,6 +45,12 @@ jobs:
         run: |
           test -f public/index.html
           test -f public/posts/index.html
+          test -f public/posts/sample-post-with-a-title/index.html
+          test -f public/posts/sample-quick-post-with-photos/index.html
+          test -f public/unicorn-world/index.html
+          test -f public/404.html
+          grep -q sample-quick-post-with-photos public/index.html
+          ! grep -q unicorn-world public/sitemap.xml
 
   api:
     name: API tests

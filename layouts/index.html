@@ -66,9 +66,9 @@
         </div>
         {{ end }}
       </aside>
-      <div class="feed">
+      <div class="feed" data-feed>
         {{ range $posts }}{{ partial "postcard.html" . }}{{ else }}
-        <div class="card"><p>No posts yet. The first one is on its way.</p></div>
+        <div class="card" data-feed-empty><p>No posts yet. The first one is on its way.</p></div>
         {{ end }}
       </div>
     </div>
@@ -252,4 +252,5 @@
 {{ if $p.apiURL }}{{ partial "request-form.html" . }}{{ end }}
 {{ partial "gate.html" . }}
 <script src="{{ "js/tabs.js" | relURL }}" defer></script>
+{{ partial "posts-script.html" . }}
 {{ end }}

@@ -3,6 +3,10 @@ baseURL = "https://khanal-nischal.com.np/"
 languageCode = "en"
 title = "Nischal Khanal"
 enableRobotsTXT = true
+# Posts carry the moment they were written. Build them even if this
+# machine's clock is a few seconds behind the API's, or a brand-new post
+# would wait for the next build.
+buildFuture = true
 
 [params]
   name = "Nischal Khanal"
@@ -19,10 +23,11 @@ enableRobotsTXT = true
   linkedin = "https://www.linkedin.com/in/nischal-khanal-64aa66447/"
   github = "https://github.com/exosphere8"
 
-  # Request form. apiURL is the address of the Cloudflare Worker in api/,
-  # for example "https://nischalkh-api.<you>.workers.dev". While it is
-  # empty, "Ask about this" just opens an email instead of the form.
-  apiURL = "https://nischalkh-api.nischalkh.workers.dev"
+  # The Cloudflare Worker in api/: the request and feedback forms, the
+  # posts and the admin page all talk to it. The posts are downloaded from
+  # here when the site is built (see .github/workflows/deploy-site.yml).
+  # While it is empty, "Ask about this" just opens an email instead.
+  apiURL = "https://api.khanal-nischal.com.np"
   # Cloudflare Turnstile site key (spam check). Optional.
   turnstileSiteKey = ""
 

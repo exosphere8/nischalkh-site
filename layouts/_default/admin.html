@@ -1,0 +1,76 @@
+{{/* The admin page at /unicorn-world/, where I write, edit and delete
+     posts (docs/posts-decision.md). The page itself holds nothing secret:
+     everything it does goes through the API, which only lets my GitHub
+     account in. static/js/admin.js runs it. */}}
+{{ define "main" }}
+{{ partial "topbar.html" . }}
+{{ $api := site.Params.apiURL }}
+<main id="content" class="wrap admin-wrap" data-admin data-api="{{ $api }}">
+  <h1 class="list-title">{{ .Title }}</h1>
+  <p class="admin-status" data-status role="status" aria-live="polite">
+    <noscript>This page needs JavaScript.</noscript>
+  </p>
+
+  <section class="card" data-signin hidden aria-labelledby="signin-h">
+    <h2 id="signin-h">Sign in to post</h2>
+    <p>Only Nischal's GitHub account can write here.</p>
+    <a class="btn btn-gold" href="{{ $api }}/auth/github/login">Sign in with GitHub</a>
+  </section>
+
+  <div class="admin-grid" data-signed-in hidden>
+    <form class="card composer" data-composer novalidate aria-labelledby="composer-h">
+      <h2 id="composer-h" data-composer-title>Write a post</h2>
+      <div class="composer-who">
+        {{ partial "avatar.html" (dict "size" "sm") }}
+        <span class="post-author">{{ site.Params.name }}</span>
+      </div>
+      <div class="field">
+        <label class="visually-hidden" for="post-body">Your post</label>
+        <textarea id="post-body" name="body" rows="5" maxlength="20000"
+          placeholder="What's on your mind, Nischal?"></textarea>
+        <p class="field-hint">Each Enter starts a new line. Markdown works too:
+          **bold**, *italic* and [a link](https://example.com).</p>
+        <p class="field-error" data-error="body"></p>
+      </div>
+
+      <ul class="composer-photos" data-photos aria-label="Photos in this post"></ul>
+      <p class="field-error" data-error="photos"></p>
+      <div data-link></div>
+      <p class="field-error" data-error="link"></p>
+
+      <details class="composer-more" data-more>
+        <summary>Add a title, for a longer post</summary>
+        <div class="field">
+          <label for="post-title">Title <span class="optional">(optional)</span></label>
+          <input id="post-title" name="title" maxlength="150" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="post-summary">Summary for the feed <span class="optional">(optional)</span></label>
+          <textarea id="post-summary" name="summary" rows="2" maxlength="300"></textarea>
+          <p class="field-hint">A post with a title shows this summary in the
+            feed, with a link to read the whole post.</p>
+        </div>
+      </details>
+
+      <div class="composer-bar">
+        <label class="btn btn-line composer-add">
+          Add photos
+          <input class="visually-hidden" type="file" accept="image/*" multiple data-photo-input>
+        </label>
+        <span class="composer-gap"></span>
+        <button type="button" class="btn btn-line" data-cancel hidden>Cancel</button>
+        <button type="submit" class="btn btn-gold" data-submit>Post</button>
+      </div>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="card" aria-labelledby="mine-h">
+      <h2 id="mine-h">My posts</h2>
+      <p class="muted" data-list-empty hidden>No posts yet.</p>
+      <ol class="admin-posts" data-list></ol>
+      <button type="button" class="btn btn-line" data-signout>Sign out</button>
+    </section>
+  </div>
+</main>
+<script src="{{ "js/admin.js" | relURL }}" defer></script>
+{{ end }}

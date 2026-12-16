@@ -17,9 +17,11 @@ Visitors can only read posts. No likes or comments yet.
 ## Decision
 
 1. **Posts live in the D1 database** that already holds the forms, in a new
-   `posts` table. The existing Markdown posts move into it once, with
-   `api/scripts/import-posts.mjs`, and keep their addresses
-   (`/posts/breaking-bad/` stays `/posts/breaking-bad/`).
+   `posts` table. The existing Markdown posts move into it once, and keep
+   their addresses (`/posts/breaking-bad/` stays `/posts/breaking-bad/`).
+   They moved in as migration `0005_import_markdown_posts.sql`, so a
+   migration's run-once rule also means a post deleted later never comes
+   back.
 2. **The Worker serves them**: `GET /api/posts` and `GET /api/posts/{slug}`
    for everyone, and `/api/admin/...` to write, edit and delete.
 3. **Only I can write.** The admin page is `/unicorn-world`. It signs in

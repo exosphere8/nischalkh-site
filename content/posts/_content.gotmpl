@@ -1,0 +1,29 @@
+{{/*
+  Every post comes from the posts API (docs/posts-decision.md). The Deploy
+  site workflow downloads them into data/posts.json before Hugo runs, and
+  this turns each one into a page at /posts/<slug>/, the same address the
+  API gives it. The body is HTML the API already made safe.
+*/}}
+{{ with site.Data.posts }}
+  {{ range .posts }}
+    {{ $created := time.AsTime .createdAt }}
+    {{ $updated := time.AsTime .updatedAt }}
+    {{ $params := dict
+      "postId" .id
+      "createdAt" .createdAt
+      "updatedAt" .updatedAt
+      "summary" .summary
+      "description" .summary
+      "photos" .photos
+      "link" .link
+    }}
+    {{ $.AddPage (dict
+      "path" .slug
+      "kind" "page"
+      "title" (or .title "")
+      "content" (dict "mediaType" "text/html" "value" .bodyHtml)
+      "dates" (dict "date" $created "lastmod" $updated)
+      "params" $params
+    ) }}
+  {{ end }}
+{{ end }}

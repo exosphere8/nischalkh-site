@@ -139,24 +139,29 @@ export function validatePost(raw: Record<string, unknown>): Result<PostInput> {
 }
 
 export function slugify(source: string): string {
-  return source
+  const full = source
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60)
-    .replace(/-+$/, "");
+    .replace(/^-+|-+$/g, "");
+  if (full.length <= 60) return full;
+  // Too long: stop at the last whole word that fits in 60 letters.
+  const lastBreak = full.slice(0, 61).lastIndexOf("-");
+  return lastBreak > 0 ? full.slice(0, lastBreak) : full.slice(0, 60);
 }
 
 async function uniqueSlug(env: Env, input: PostInput): Promise<string> {
   const words = plainText(input.body, 80).replace(/…$/, "");
   let base = slugify(input.title ?? words);
   if (!base) base = `post-${nepalNow().slice(0, 10).replace(/-/g, "")}`;
+  // The address and any taken "-2", "-3" versions. These all sort between
+  // "<base>-" and "<base>." ("." comes right after "-"). Not LIKE: D1
+  // refuses LIKE patterns over 50 bytes, and an address can be 60.
   const taken = await env.DB.prepare(
-    "SELECT slug FROM posts WHERE slug = ? OR slug LIKE ?",
+    "SELECT slug FROM posts WHERE slug = ? OR (slug >= ? AND slug < ?)",
   )
-    .bind(base, `${base}-%`)
+    .bind(base, `${base}-`, `${base}.`)
     .all<{ slug: string }>();
   const used = new Set(taken.results.map((r) => r.slug));
   if (!used.has(base)) return base;
@@ -294,8 +299,11 @@ export async function adminList(
     "SELECT * FROM posts ORDER BY created_at DESC, id DESC",
   ).all<PostRow>();
   const origin = new URL(request.url).origin;
+  // The editor needs what I actually wrote: the Markdown, the photo names
+  // and the summary as typed (null when the feed makes one from the text).
   const posts = (await withHtml(env, rows.results)).map((r) => ({
     ...publicPost(r, env, origin),
+    summary: r.summary,
     body: r.body,
     photos: photosOf(r).map((p) => ({ ...p, url: photoUrl(origin, p.name) })),
   }));

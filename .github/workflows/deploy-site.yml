@@ -45,6 +45,25 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      # Every post lives in the API's database (docs/posts-decision.md).
+      # Download them all for content/posts/_content.gotmpl. If the API
+      # sends back no posts (it may still be deploying), wait and ask
+      # again, and never publish an empty feed.
+      - name: Download the posts
+        run: |
+          api=$(hugo config --format json | jq -r '.params.apiurl')
+          for try in 1 2 3 4 5 6; do
+            if curl -fsS --retry 3 "${api%/}/api/posts?all=1" \
+                -o data/posts.json; then
+              count=$(jq '.posts | length' data/posts.json)
+              echo "Downloaded ${count} posts from ${api}"
+              [ "$count" -gt 0 ] && exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::No posts from ${api}/api/posts, so not publishing."
+          exit 1
+
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
