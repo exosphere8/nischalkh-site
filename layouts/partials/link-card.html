@@ -1,0 +1,10 @@
+{{/* The preview card for a link in a post, made from the linked page's
+     own title, description and picture when the post was written. */}}
+<a class="link-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer nofollow">
+  {{ with .image }}<img class="link-image" src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+  <span class="link-text">
+    {{ if ne .site .title }}<span class="link-site">{{ .site }}</span>{{ end }}
+    <span class="link-title">{{ .title }}</span>
+    {{ with .description }}<span class="link-desc">{{ . }}</span>{{ end }}
+  </span>
+</a>

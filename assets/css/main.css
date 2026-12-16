@@ -343,6 +343,9 @@ button.btn {
   display: block;
   margin-top: 0.75rem;
 }
+.btn[hidden] {
+  display: none;
+}
 
 /* Tabs */
 /* Side menu: a column on the left on computers, a swipeable row on phones */
@@ -2132,5 +2135,454 @@ fieldset.field legend {
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Posts: quick posts, photos, link cards ---------- */
+
+.post-date a {
+  color: inherit;
+  text-decoration: none;
+}
+.post-date a:hover {
+  text-decoration: underline;
+}
+/* A quick post (no title) shows its text in the feed, folded after about
+   seven lines until "See more" (static/js/posts.js). */
+.post .prose {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.post-body > :last-child {
+  margin-bottom: 0;
+}
+.post-body.folded {
+  max-height: 11.2em;
+  overflow: hidden;
+}
+.post-body.folded.is-clipped {
+  -webkit-mask-image: linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+.see-more {
+  display: block;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--saffron);
+  font: inherit;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  cursor: pointer;
+}
+.see-more:hover {
+  text-decoration: underline;
+}
+
+/* Photos: one fills the width at its own shape; two sit side by side;
+   three are one big and two small; four or more make a square grid. */
+.photos {
+  display: grid;
+  gap: 3px;
+  margin: 0.9rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--teal-deep);
+}
+.photo {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.photo[hidden] {
+  display: none;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photos-1 img {
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+}
+.photos-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.photos-2 .photo,
+.photos-4 .photo {
+  aspect-ratio: 1;
+}
+.photos-3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 3 / 2;
+}
+.photos-3 .photo:first-child {
+  grid-row: span 2;
+}
+.photos-4 {
+  grid-template-columns: 1fr 1fr;
+}
+.photo-more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(6 50 60 / 0.62);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 2rem;
+}
+/* On a post's own page every photo shows, one under the other. */
+.photos-all {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+  aspect-ratio: auto;
+  gap: 0.6rem;
+  background: none;
+  border-radius: 0;
+}
+.photos-all .photo {
+  aspect-ratio: auto;
+  grid-row: auto;
+}
+.photos-all img {
+  height: auto;
+  max-height: none;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+.photo:focus-visible {
+  outline-offset: -3px;
+}
+
+.link-card {
+  display: block;
+  margin: 0.9rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--teal-deep);
+  color: var(--cream);
+  text-decoration: none;
+}
+a.link-card:hover {
+  border-color: var(--saffron);
+  color: var(--cream);
+}
+.link-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.91;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.link-text {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.9rem 0.75rem;
+  font-family: var(--sans);
+  font-style: normal;
+}
+.link-site {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.link-title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+.link-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.article .photos,
+.article .link-card {
+  margin-top: 1.25rem;
+}
+
+/* The photo viewer: one photo at a time over a dark screen. */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 3.5rem 1rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+}
+.viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  justify-items: center;
+  align-items: center;
+}
+.viewer::backdrop {
+  background: rgb(2 22 27 / 0.94);
+}
+.viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.viewer-alt,
+.viewer-count {
+  margin: 0.5rem 0 0;
+  max-width: 60ch;
+  text-align: center;
+  font-family: var(--sans);
+  font-style: normal;
+  color: var(--muted);
+}
+.viewer-count {
+  font-size: 0.9rem;
+}
+.viewer-btn {
+  position: fixed;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--teal-deep);
+  color: var(--cream);
+  font: 700 1.9rem/1 var(--sans);
+  cursor: pointer;
+}
+.viewer-btn:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+.viewer-close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.viewer-prev,
+.viewer-next {
+  top: calc(50% - 1.5rem);
+}
+.viewer-prev {
+  left: 0.75rem;
+}
+.viewer-next {
+  right: 0.75rem;
+}
+.viewer-single .viewer-prev,
+.viewer-single .viewer-next {
+  display: none;
+}
+
+/* ---------- Unicorn World: the admin page ---------- */
+
+.admin-wrap {
+  max-width: 760px;
+  padding-bottom: 2rem;
+}
+.admin-status:empty {
+  display: none;
+}
+.admin-grid {
+  display: grid;
+  gap: 1rem;
+}
+.admin-grid[hidden] {
+  display: none;
+}
+.composer-who {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.composer textarea#post-body {
+  min-height: 8rem;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+.field-hint {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.9rem;
+}
+.composer-photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.composer-photos:empty {
+  display: none;
+}
+.composer-photo {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--teal-deep);
+}
+.composer-photo img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.composer-photo.is-pending {
+  grid-template-columns: 1fr;
+  min-height: 3.5rem;
+}
+.composer-photo-wait {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-style: normal;
+}
+.composer-alt {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.composer-alt input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--cream);
+  background: var(--teal);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+}
+.composer-alt input:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 0;
+  border-color: var(--saffron);
+}
+.composer-link {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin: 0.9rem 0;
+}
+.composer-link .link-card {
+  margin: 0;
+  width: 100%;
+}
+.composer-more {
+  margin: 1rem 0 0.25rem;
+}
+.composer-more summary {
+  cursor: pointer;
+  color: var(--saffron);
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.composer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.composer-gap {
+  flex: 1;
+}
+.composer-add {
+  cursor: pointer;
+}
+.composer-add:focus-within {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+.btn-small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn-danger {
+  background: #ffb4a8;
+  color: var(--teal-deep);
+}
+.btn-danger:hover {
+  background: #ffc9c0;
+}
+
+.admin-posts {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+.admin-post {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+.admin-post-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+.admin-post-name {
+  overflow-wrap: anywhere;
+}
+.admin-post-text .muted {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.9rem;
+}
+.admin-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-post-actions .btn {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.92rem;
+}
+.admin-confirm {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+}
+@media (max-width: 520px) {
+  .composer-photo {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  .composer-photo img {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .composer-photo .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }

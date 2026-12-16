@@ -20,24 +20,22 @@ GitHub Actions. Costs रु 0 to run.
 |                              | `static/img/profile.jpg`          |
 | Budget and deadline choices  | `data/request_form.json`          |
 | Form backend (database)      | `api/` (see `api/README.md`)      |
+| Blog posts                   | the site's `/unicorn-world/` page |
 
-## Write a blog post
+## Write a post
 
-1. Make a new file in `content/posts/`, for example
-   `content/posts/my-first-deploy.md`.
-2. Start it with this header, then write the post in Markdown below it:
+Posts are written on the site itself, like Facebook
+(`docs/posts-decision.md`):
 
-   ```
-   ---
-   title: "My first deploy"
-   date: 2026-12-10
-   summary: "One or two sentences shown on the post card."
-   ---
-   ```
+1. Open https://khanal-nischal.com.np/unicorn-world/ and sign in with
+   GitHub. Only my account gets in.
+2. Write, add photos or paste a link (a preview card appears), and press
+   Post. A title is optional: add one for a longer post.
+3. The post shows in the feed straight away. Its own page is built by the
+   Deploy site workflow a minute or two later.
 
-3. Commit and push to `main`. The site updates in about a minute.
-
-Add `draft: true` to the header to keep a post hidden while you work on it.
+The posts are kept in the API's database and the photos in R2, not in this
+repository. Edit or delete them on the same page.
 
 ## Preview on your laptop
 
@@ -47,11 +45,15 @@ Install Hugo once (PowerShell):
 winget install Hugo.Hugo.Extended
 ```
 
-Then, inside this folder:
+Then, inside this folder, get the posts (they live in the API, not in this
+repository) and start Hugo:
 
 ```
+curl.exe -o data/posts.json "https://api.khanal-nischal.com.np/api/posts?all=1"
 hugo server
 ```
+
+Without internet, copy the sample instead: `copy testdata\posts.json data\`.
 
 Open http://localhost:1313. The page reloads every time you save a file.
 
@@ -64,10 +66,12 @@ in `hugo.toml`, the button opens an email instead.
 
 ## How it is published
 
-- `.github/workflows/deploy-site.yml` runs on every push to `main`: it installs
-  Hugo, builds the site into `public/` and publishes it to GitHub Pages.
+- `.github/workflows/deploy-site.yml` runs on every push to `main`, after
+  every post (the Worker starts it) and after every API deploy: it downloads
+  the posts from the API, builds the site with Hugo into `public/` and
+  publishes it to GitHub Pages.
 - `.github/workflows/deploy-api.yml` tests the API on every pull request and
   deploys it to Cloudflare when `api/` changes on `main`.
 
 The domain khanal-nischal.com.np points to GitHub Pages through Cloudflare
-DNS.
+DNS, and api.khanal-nischal.com.np is the Worker.

@@ -5,3 +5,7 @@ resources/_gen/
 
 # Original photos stay on my laptop; the site uses static/img/
 images/
+
+# Posts, downloaded from the API when the site is built. For a local
+# build, copy testdata/posts.json here (see README.md).
+data/posts.json

@@ -1,0 +1,11 @@
+{{/* A post's name for the browser tab and for screen readers. A post with
+     a title uses it; a quick post without one uses its first words, or
+     its date when it is only photos or a link. */}}
+{{ $name := .Title }}
+{{ if not $name }}
+  {{ $name = .Params.summary | plainify | truncate 70 }}
+{{ end }}
+{{ if not $name }}
+  {{ $name = printf "Post from %s" (.Date.Format "2 January 2006") }}
+{{ end }}
+{{ return $name }}
