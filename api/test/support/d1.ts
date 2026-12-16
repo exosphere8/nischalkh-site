@@ -11,12 +11,26 @@ const MIGRATIONS = join(import.meta.dirname, "..", "..", "migrations");
 
 type Value = string | number | null;
 
+// D1 refuses LIKE and GLOB patterns longer than 50 bytes ("LIKE or GLOB
+// pattern too complex"). Node's SQLite allows far longer ones, so this
+// stand-in refuses them too, or the tests would pass where D1 fails.
+function checkPatterns(sql: string, values: Value[]) {
+  if (!/\b(LIKE|GLOB)\b/i.test(sql)) return;
+  for (const v of values) {
+    if (typeof v === "string" && new TextEncoder().encode(v).length > 50) {
+      throw new Error("D1_ERROR: LIKE or GLOB pattern too complex");
+    }
+  }
+}
+
 class Statement {
   constructor(
     private db: DatabaseSync,
     private sql: string,
     private values: Value[] = [],
-  ) {}
+  ) {
+    checkPatterns(sql, values);
+  }
 
   bind(...values: unknown[]): Statement {
     const clean = values.map((v) => (v === undefined ? null : v)) as Value[];

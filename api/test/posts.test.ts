@@ -9,6 +9,9 @@ const TOKEN = "a".repeat(64);
 
 function setup(deployToken?: string) {
   const db = makeD1();
+  // Start from an empty table: migration 0005 brings in the old Markdown
+  // posts, and test/import.test.ts checks those.
+  db.raw.exec("DELETE FROM posts");
   const bucket = makeR2();
   const env = {
     DB: db as any,
@@ -164,6 +167,18 @@ describe("writing, reading, editing and deleting a post", () => {
     expect(after.slug).toBe(post.slug); // the address never changes
     expect(after.title).toBe("KhanalChess is live");
 
+    // The editor gets what was typed: the Markdown, and no summary when
+    // none was written (the public feed makes one from the text instead).
+    const mine = (await (
+      await worker.fetch(admin("/api/admin/posts"), env)
+    ).json()) as any;
+    expect(mine.posts[0].body).toBe("Edited.");
+    expect(mine.posts[0].summary).toBeNull();
+    const pub = (await (
+      await worker.fetch(get(`/api/posts/${post.slug}`), env)
+    ).json()) as any;
+    expect(pub.post.summary).toBe("Edited.");
+
     const gone = await worker.fetch(
       admin(`/api/admin/posts/${post.id}`, { method: "DELETE" }),
       env,
@@ -193,6 +208,26 @@ describe("writing, reading, editing and deleting a post", () => {
       ).post.slug;
     expect(await make()).toBe("hello");
     expect(await make()).toBe("hello-2");
+  });
+
+  it("saves a post with a long first line (D1's LIKE limit)", async () => {
+    const { env, db } = setup();
+    await signIn(db);
+    const body =
+      "Played a rapid game on KhanalChess tonight and won with a knight fork";
+    const make = async () => {
+      const res = await worker.fetch(
+        admin("/api/admin/posts", { method: "POST", body: { body } }),
+        env,
+      );
+      expect(res.status).toBe(201);
+      return ((await res.json()) as any).post.slug as string;
+    };
+    const first = await make();
+    expect(first).toBe(
+      "played-a-rapid-game-on-khanalchess-tonight-and-won-with-a",
+    );
+    expect(await make()).toBe(`${first}-2`);
   });
 
   it("names a post with no Latin letters by its date", async () => {

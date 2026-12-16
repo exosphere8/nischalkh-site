@@ -87,7 +87,8 @@ show Active in Cloudflare.
    follow the steps (it may ask for a card or PayPal; nothing is charged
    below the free allowance). Then create the photo bucket:
    `npx wrangler r2 bucket create nischalkh-photos`
-2. Create the posts tables: `npm run db:migrate:remote`
+2. Create the posts tables: `npm run db:migrate:remote`. Migration 0005
+   also brings in the posts that used to be Markdown files, once.
 3. Make a GitHub OAuth app for the admin sign-in. On GitHub: Settings,
    Developer settings, OAuth Apps, New OAuth App.
    - Application name: `khanal-nischal.com.np admin`
@@ -106,14 +107,7 @@ show Active in Cloudflare.
    `npx wrangler secret put GITHUB_DEPLOY_TOKEN`. When it expires, make a new
    one the same way.
 5. Deploy: `npm run deploy`. This also creates api.khanal-nischal.com.np.
-6. Move the old Markdown posts in: run `node scripts/import-posts.mjs`,
-   then:
-
-   ```
-   npx wrangler d1 execute nischalkh-db --remote `
-     --file=scripts/import-posts.sql
-   ```
-7. Check: https://api.khanal-nischal.com.np/api/posts lists every post.
+6. Check: https://api.khanal-nischal.com.np/api/posts lists every post.
 
 ## Deploy from GitHub automatically
 
