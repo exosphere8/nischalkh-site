@@ -29,5 +29,4 @@ What you can do there:
 From 1 January 2027 there are two plans: Free, with 5 new puzzles a day plus
 the daily puzzle, and Pro, with unlimited puzzles.
 
-You sign in with Google. The Google app is still in its testing stage, so for
-now only accounts I add can sign in.
+You sign in with your Google account, and anyone can join.
