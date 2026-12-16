@@ -12,7 +12,11 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta name="theme-color" content="#0B4F5C">
 <link rel="canonical" href="{{ .Permalink }}">
+{{/* NK monogram. Browsers that read SVG icons use favicon.svg; the rest
+     fall back to favicon.ico. iPhones use apple-touch-icon.png. */}}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 {{ with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{ end }}
