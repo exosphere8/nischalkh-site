@@ -2,16 +2,20 @@
 - name: KhanalChess
   featured: true
   summary: >-
-    A minimal chess web app and my main DevOps project. FastAPI and python-chess
-    on the backend, TypeScript on the front, PostgreSQL for data, Google sign-in.
+    A chess platform and my main DevOps project: play KhanalBot or friends
+    online, with rated games, puzzles and Stockfish game reviews. FastAPI and
+    PostgreSQL behind React and TypeScript, on AWS with Terraform.
   details:
-    - Every change runs tests and secret scanning in GitHub Actions.
-    - Docker images are published to GHCR and deployed to Render automatically,
-      then checked with a health test.
+    - Runs on AWS in Sydney, all built with Terraform.
+    - Every change runs tests, Terraform checks and secret scanning in GitHub
+      Actions.
+    - Docker images for Intel and ARM are published to GHCR, deployed through
+      GitHub OIDC and AWS SSM with no stored keys, then smoke-tested live.
     - One-click rollback workflow and uptime alerts.
-    - Moving to AWS with Terraform next.
-  tags: [FastAPI, PostgreSQL, TypeScript, Docker, GitHub Actions]
-  live: https://khanalchess.onrender.com
+    - Game reviews run Stockfish in the player's browser, so they cost the
+      server nothing.
+  tags: [FastAPI, PostgreSQL, React, TypeScript, Docker, GitHub Actions, AWS, Terraform]
+  live: https://khanalchess.com
   code: https://github.com/exosphere8/KhanalChess
 
 - name: Balancing sculpture
